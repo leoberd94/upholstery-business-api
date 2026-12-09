@@ -1,0 +1,16 @@
+﻿target/
+.idea/
+*.iml
+.vscode/
+uploads/
+*.log
+log*.txt
+JAVA.txt
+CODIGO_JAVA.txt
+credentials*.json
+gcs-key.json
+policy.json
+login.json
+cors-config.json
+.env
+*.pem

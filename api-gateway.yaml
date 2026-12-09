@@ -1,0 +1,2850 @@
+﻿swagger: '2.0'
+info:
+  title: Upholstery API
+  description: API Gateway con OPTIONS en todas las rutas públicas
+  version: 8.1.0
+host: YOUR_GATEWAY_HOST
+schemes:
+  - https
+produces:
+  - application/json
+consumes:
+  - application/json
+
+x-google-backend:
+  address: https://YOUR_CLOUD_RUN_HOST
+  protocol: h2
+  path_translation: APPEND_PATH_TO_ADDRESS
+
+x-google-endpoints:
+  - name: "YOUR_GATEWAY_HOST"
+
+x-google-management:
+  metrics:
+    - name: "api-requests"
+      valueType: INT64
+      metricKind: DELTA
+  quota:
+    limits:
+      - name: "read-requests"
+        metric: "api-requests"
+        unit: "1/min/{project}"
+        values:
+          STANDARD: 10000
+
+paths:
+  # ==========================================
+  # ADMINISTRADOR
+  # ==========================================
+  /Administrador/login:
+    options:
+      summary: CORS preflight
+      operationId: optionsAdminLogin
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Admin login
+      operationId: adminLogin
+      responses:
+        '200':
+          description: Success
+
+  /Administrador/crear:
+    options:
+      summary: CORS preflight
+      operationId: optionsAdminCrear
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Crear admin
+      operationId: createAdmin
+      responses:
+        '200':
+          description: Success
+
+  /Administrador/listar:
+    options:
+      summary: CORS preflight
+      operationId: optionsAdminListar
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Listar admins
+      operationId: listAdmins
+      responses:
+        '200':
+          description: Success
+
+  /Administrador/editar/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsAdminEditar
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    put:
+      summary: Editar admin
+      operationId: editAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /Administrador/delete/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsAdminDelete
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    delete:
+      summary: Eliminar admin
+      operationId: deleteAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /Administrador/ping:
+    options:
+      summary: CORS preflight
+      operationId: optionsAdminPing
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Ping
+      operationId: pingAdmin
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # AUTH
+  # ==========================================
+  /auth/login:
+    options:
+      summary: CORS preflight
+      operationId: optionsAuthLogin
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Login
+      operationId: authLogin
+      responses:
+        '200':
+          description: Success
+
+  /auth/register:
+    options:
+      summary: CORS preflight
+      operationId: optionsAuthRegister
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Register
+      operationId: authRegister
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # QUOTES
+  # ==========================================
+  /api/quotes:
+    options:
+      summary: CORS preflight
+      operationId: optionsQuotes
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get all quotes
+      operationId: getAllQuotes
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create quote
+      operationId: createQuote
+      responses:
+        '200':
+          description: Success
+
+  /api/quotes/upload-images:
+    options:
+      summary: CORS preflight
+      operationId: optionsQuotesUpload
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload quote images
+      operationId: uploadQuoteImages
+      responses:
+        '200':
+          description: Success
+
+  /api/quotes/delete-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsQuotesDeleteMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Delete multiple quotes
+      operationId: deleteMultipleQuotes
+      responses:
+        '200':
+          description: Success
+
+  /api/quotes/status/{status}:
+    options:
+      summary: CORS preflight
+      operationId: optionsQuotesStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get quotes by status
+      operationId: getQuotesByStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/quotes/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsQuotesId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get quote by ID
+      operationId: getQuoteById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update quote
+      operationId: updateQuote
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete quote
+      operationId: deleteQuote
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/quotes/{id}/status:
+    options:
+      summary: CORS preflight
+      operationId: optionsQuotesIdStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Update quote status
+      operationId: updateQuoteStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # CONTACT
+  # ==========================================
+  /api/contact:
+    options:
+      summary: CORS preflight
+      operationId: optionsContact
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get contacts
+      operationId: getContacts
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create contact
+      operationId: createContact
+      responses:
+        '200':
+          description: Success
+
+  /api/contact/count/new:
+    options:
+      summary: CORS preflight
+      operationId: optionsContactCount
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Count new contacts
+      operationId: getContactCount
+      responses:
+        '200':
+          description: Success
+
+  /api/contact/status/{status}:
+    options:
+      summary: CORS preflight
+      operationId: optionsContactStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get contacts by status
+      operationId: getContactsByStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/contact/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsContactId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get contact by ID
+      operationId: getContactById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update contact
+      operationId: updateContact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete contact
+      operationId: deleteContact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/contact/{id}/status:
+    options:
+      summary: CORS preflight
+      operationId: optionsContactIdStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Update contact status
+      operationId: updateContactStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/contact/delete-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsContactDeleteMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Delete multiple contacts
+      operationId: deleteMultipleContacts
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # CITAS
+  # ==========================================
+  /api/citas:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitas
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get citas
+      operationId: getCitas
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create cita
+      operationId: createCita
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/test-google-calendar:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasTest
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Test Google Calendar integration
+      operationId: testGoogleCalendar
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get cita
+      operationId: getCitaById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update cita
+      operationId: updateCita
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete cita
+      operationId: deleteCita
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/{id}/confirmar:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasConfirmar
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Confirm cita
+      operationId: confirmarCita
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/{id}/cancelar:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasCancelar
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Cancel cita
+      operationId: cancelarCita
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/cliente/{email}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasCliente
+      parameters:
+        - name: email
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get citas by email
+      operationId: getCitasByEmail
+      parameters:
+        - name: email
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/dia/{fecha}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasDia
+      parameters:
+        - name: fecha
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get citas by date
+      operationId: getCitasByDate
+      parameters:
+        - name: fecha
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/citas/disponibilidad/{fecha}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCitasDisponibilidad
+      parameters:
+        - name: fecha
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Check availability for date
+      operationId: verificarDisponibilidad
+      parameters:
+        - name: fecha
+          in: path
+          required: true
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # GALLERY BOAT
+  # ==========================================
+  /api/gallery/boat:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoat
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get boat gallery
+      operationId: getBoatGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/upload:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatUpload
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload boat image
+      operationId: uploadBoatImage
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/upload-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatUploadMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload multiple boat images
+      operationId: uploadMultipleBoatImages
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/active:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatActive
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get active boats
+      operationId: getActiveBoatGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/categories:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatCategories
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get categories
+      operationId: getBoatCategories
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/category/{category}:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatCategory
+      parameters:
+        - name: category
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get by category
+      operationId: getBoatGalleryByCategory
+      parameters:
+        - name: category
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get boat by ID
+      operationId: getBoatGalleryById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update boat
+      operationId: updateBoatGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete boat
+      operationId: deleteBoatGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/{id}/toggle-active:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatToggle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Toggle active
+      operationId: toggleBoatGalleryActive
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/reorder:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatReorder
+      responses:
+        '200':
+          description: CORS OK
+    put:
+      summary: Reorder boats
+      operationId: reorderBoatGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/boat/delete-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsBoatDeleteMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Delete multiple
+      operationId: deleteMultipleBoatGallery
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # GALLERY CAR
+  # ==========================================
+  /api/gallery/car:
+    options:
+      summary: CORS preflight
+      operationId: optionsCar
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get car gallery
+      operationId: getCarGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/upload:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarUpload
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload car image
+      operationId: uploadCarImage
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/upload-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarUploadMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload multiple car images
+      operationId: uploadMultipleCarImages
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/active:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarActive
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get active cars
+      operationId: getActiveCarGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get car by ID
+      operationId: getCarGalleryById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update car
+      operationId: updateCarGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete car
+      operationId: deleteCarGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/{id}/toggle-active:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarToggle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Toggle active
+      operationId: toggleCarGalleryActive
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/reorder:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarReorder
+      responses:
+        '200':
+          description: CORS OK
+    put:
+      summary: Reorder cars
+      operationId: reorderCarGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/car/delete-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsCarDeleteMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Delete multiple cars
+      operationId: deleteMultipleCarGallery
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # GALLERY FURNITURE
+  # ==========================================
+  /api/gallery/furniture:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurniture
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get furniture gallery
+      operationId: getFurnitureGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/upload:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureUpload
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload furniture image
+      operationId: uploadFurnitureImage
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/upload-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureUploadMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload multiple furniture images
+      operationId: uploadMultipleFurnitureImages
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/active:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureActive
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get active furniture
+      operationId: getActiveFurnitureGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get furniture by ID
+      operationId: getFurnitureGalleryById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update furniture
+      operationId: updateFurnitureGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete furniture
+      operationId: deleteFurnitureGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/{id}/toggle-active:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureToggle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Toggle active
+      operationId: toggleFurnitureGalleryActive
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/reorder:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureReorder
+      responses:
+        '200':
+          description: CORS OK
+    put:
+      summary: Reorder furniture
+      operationId: reorderFurnitureGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/furniture/delete-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsFurnitureDeleteMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Delete multiple furniture
+      operationId: deleteMultipleFurnitureGallery
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # GALLERY CLEANING
+  # ==========================================
+  /api/gallery/cleaning:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaning
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get cleaning gallery
+      operationId: getCleaningGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/cleaning/upload:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaningUpload
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload cleaning image
+      operationId: uploadCleaningImage
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/cleaning/upload-multiple:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaningUploadMultiple
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Upload multiple cleaning images
+      operationId: uploadMultipleCleaningImages
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/cleaning/active:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaningActive
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get active cleaning
+      operationId: getActiveCleaningGallery
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/cleaning/categories:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaningCategories
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get cleaning categories
+      operationId: getCleaningCategories
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/cleaning/category/{category}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaningCategory
+      parameters:
+        - name: category
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get cleaning by category
+      operationId: getCleaningGalleryByCategory
+      parameters:
+        - name: category
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/gallery/cleaning/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCleaningId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get cleaning by ID
+      operationId: getCleaningGalleryById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update cleaning
+      operationId: updateCleaningGallery
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # ESTIMATES (ESTIMADOS)
+  # ==========================================
+  /api/estimates:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimates
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get all estimates
+      operationId: getAllEstimates
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create estimate
+      operationId: createEstimate
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get estimate by ID
+      operationId: getEstimateById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update estimate
+      operationId: updateEstimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete estimate
+      operationId: deleteEstimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/send:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesSend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Send estimate by email
+      operationId: sendEstimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/convert-to-invoice:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesConvertToInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Convert estimate to invoice
+      operationId: convertEstimateToInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/is-converted:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesIsConverted
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Check if estimate is converted
+      operationId: checkEstimateConverted
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/invoice:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice created from estimate
+      operationId: getInvoiceFromEstimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/pdf:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesPdf
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Download estimate PDF (Admin)
+      operationId: downloadEstimatePdfAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      produces:
+        - application/pdf
+      responses:
+        '200':
+          description: PDF file
+          schema:
+            type: string
+            format: binary
+
+  /api/estimates/{id}/duplicate:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesDuplicate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Duplicate estimate
+      operationId: duplicateEstimateAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/accept:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesAcceptAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Accept estimate (Admin)
+      operationId: acceptEstimateAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/estimates/{id}/reject:
+    options:
+      summary: CORS preflight
+      operationId: optionsEstimatesRejectAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Reject estimate (Admin)
+      operationId: rejectEstimateAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # INVOICES (FACTURAS)
+  # ==========================================
+  /api/invoices:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoices
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get all invoices
+      operationId: getAllInvoices
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create invoice
+      operationId: createInvoice
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice by ID
+      operationId: getInvoiceById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update invoice
+      operationId: updateInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete invoice
+      operationId: deleteInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}/send:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesSend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Send invoice by email
+      operationId: sendInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}/payments:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesPayments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice payments
+      operationId: getInvoicePayments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}/payment:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesPayment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Register payment
+      operationId: registerPayment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}/cancel:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesCancel
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Cancel invoice
+      operationId: cancelInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}/duplicate:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesDuplicate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Duplicate invoice
+      operationId: duplicateInvoiceAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/{id}/pdf:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesPdf
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Download invoice PDF (Admin)
+      operationId: downloadInvoicePdfAdmin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      produces:
+        - application/pdf
+      responses:
+        '200':
+          description: PDF file
+          schema:
+            type: string
+            format: binary
+
+  /api/invoices/{id}/status:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Update invoice status
+      operationId: updateInvoiceStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/status/{status}:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesByStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoices by status
+      operationId: getInvoicesByStatus
+      parameters:
+        - name: status
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/overdue:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesOverdue
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get overdue invoices
+      operationId: getOverdueInvoices
+      responses:
+        '200':
+          description: Success
+
+  /api/invoices/customer/{customerId}:
+    options:
+      summary: CORS preflight
+      operationId: optionsInvoicesByCustomer
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoices by customer
+      operationId: getInvoicesByCustomer
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # CUSTOMERS (CLIENTES)
+  # ==========================================
+  /api/customers:
+    options:
+      summary: CORS preflight
+      operationId: optionsCustomers
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get all customers
+      operationId: getAllCustomers
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create customer
+      operationId: createCustomer
+      responses:
+        '200':
+          description: Success
+
+  /api/customers/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsCustomersId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get customer by ID
+      operationId: getCustomerById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    put:
+      summary: Update customer
+      operationId: updateCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete customer
+      operationId: deleteCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/customers/search:
+    options:
+      summary: CORS preflight
+      operationId: optionsCustomersSearch
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Search customers
+      operationId: searchCustomers
+      parameters:
+        - name: query
+          in: query
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/customers/{id}/estimates:
+    options:
+      summary: CORS preflight
+      operationId: optionsCustomerEstimates
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get customer estimates
+      operationId: getCustomerEstimates
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/customers/{id}/invoices:
+    options:
+      summary: CORS preflight
+      operationId: optionsCustomerInvoices
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get customer invoices
+      operationId: getCustomerInvoices
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # EMAIL TRACKING
+  # ==========================================
+  /api/tracking/pixel/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsTrackingPixel
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Track email open
+      operationId: trackEmailOpen
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/tracking/click/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsTrackingClick
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Track email click
+      operationId: trackEmailClick
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/tracking/link/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsTrackingLink
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Track link and redirect
+      operationId: trackLinkAndRedirect
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+        - name: action
+          in: query
+          required: true
+          type: string
+        - name: redirect
+          in: query
+          required: false
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /api/tracking/document/{documentType}/{documentId}:
+    options:
+      summary: CORS preflight
+      operationId: optionsTrackingDocument
+      parameters:
+        - name: documentType
+          in: path
+          required: true
+          type: string
+        - name: documentId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get document tracking stats
+      operationId: getDocumentTracking
+      parameters:
+        - name: documentType
+          in: path
+          required: true
+          type: string
+        - name: documentId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+  /public/invoices/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicInvoiceByToken
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice by token (public)
+      operationId: getInvoiceByToken
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+
+  # ==========================================
+  # PUBLIC VIEWS (Sin autenticación)
+  # ==========================================
+  /public/estimates/view/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicEstimateView
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: View estimate publicly
+      operationId: viewEstimatePublic
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/estimates/accept/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicEstimateAccept
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Accept estimate
+      operationId: acceptEstimate
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/estimates/reject/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicEstimateReject
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Reject estimate
+      operationId: rejectEstimate
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/estimates/convert-to-invoice/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicEstimateConvertToInvoice
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Convert estimate to invoice (public)
+      operationId: convertEstimateToInvoicePublic
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/invoices/view/{token}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicInvoiceView
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: View invoice publicly
+      operationId: viewInvoicePublic
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # EMAIL ENDPOINTS
+  # ==========================================
+  /api/email/estimate/{id}/send:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailEstimateSend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Send estimate email
+      operationId: sendEstimateEmail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/estimate/{id}/resend:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailEstimateResend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Resend estimate email
+      operationId: resendEstimateEmail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/invoice/{id}/send:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailInvoiceSend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Send invoice email
+      operationId: sendInvoiceEmail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/invoice/{id}/resend:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailInvoiceResend
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Resend invoice email
+      operationId: resendInvoiceEmail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/tracking/estimate/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailTrackingEstimate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get estimate email tracking
+      operationId: getEstimateEmailTracking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/tracking/estimate/{id}/stats:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailTrackingEstimateStats
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get estimate tracking stats
+      operationId: getEstimateTrackingStats
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/tracking/invoice/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailTrackingInvoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice email tracking
+      operationId: getInvoiceEmailTracking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/email/tracking/invoice/{id}/stats:
+    options:
+      summary: CORS preflight
+      operationId: optionsEmailTrackingInvoiceStats
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice tracking stats
+      operationId: getInvoiceTrackingStats
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # PAYMENTS
+  # ==========================================
+  /api/payments:
+    options:
+      summary: CORS preflight
+      operationId: optionsPayments
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Register manual payment (admin)
+      operationId: createPayment
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/square:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsSquare
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Process Square payment
+      operationId: processSquarePayment
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/square/checkout:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsSquareCheckout
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Create Square checkout link
+      operationId: createCheckoutLink
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/{id}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get payment by ID
+      operationId: getPaymentById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/invoice/{invoiceId}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsInvoice
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get payments by invoice
+      operationId: getPaymentsByInvoice
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/invoice/{invoiceId}/summary:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsInvoiceSummary
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice payment summary
+      operationId: getInvoicePaymentSummary
+      parameters:
+        - name: invoiceId
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/{id}/refund:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsRefund
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Process refund
+      operationId: refundPayment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/{id}/fail:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsFail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: CORS OK
+    patch:
+      summary: Mark payment as failed
+      operationId: markAsFailed
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        '200':
+          description: Success
+
+  /api/payments/square/status/{transactionId}:
+    options:
+      summary: CORS preflight
+      operationId: optionsPaymentsSquareStatus
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get Square payment status
+      operationId: getSquarePaymentStatus
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  # ==========================================
+  # PUBLIC PAYMENT ENDPOINTS (Sin autenticación)
+  # ==========================================
+  /public/invoices/{token}/pay:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicInvoicePay
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get invoice details for payment (public)
+      operationId: getInvoiceForPayment
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Process payment for invoice (public)
+      operationId: processPublicPayment
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/invoices/{token}/checkout:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicInvoiceCheckout
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Create public Square checkout link
+      operationId: createPublicCheckout
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/invoices/success:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicPaymentSuccess
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Payment success callback
+      operationId: paymentSuccessCallback
+      parameters:
+        - name: token
+          in: query
+          required: true
+          type: string
+        - name: transactionId
+          in: query
+          required: false
+          type: string
+      responses:
+        '200':
+          description: Success
+
+  /public/invoices/cancel:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicPaymentCancel
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Payment cancelled callback
+      operationId: paymentCancelCallback
+      parameters:
+        - name: token
+          in: query
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+  /public/invoices/{token}/download:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicInvoiceDownload
+      parameters:
+        - name: token 
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Download invoice PDF (public)
+      operationId: downloadInvoicePublic
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      produces:
+        - application/pdf
+      responses:
+        '200':
+          description: PDF file
+          schema:
+            type: string
+            format: binary
+
+  /public/invoices/{token}/checkout/custom:
+    options:
+      summary: CORS preflight
+      operationId: optionsPublicInvoiceCheckoutCustom
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    post:
+      summary: Create custom amount checkout
+      operationId: createCustomCheckout
+      parameters:
+        - name: token
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+  /images/{file}:
+    options:
+      summary: CORS preflight
+      operationId: optionsImages
+      parameters:
+        - name: file
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: CORS OK
+    get:
+      summary: Get static image
+      operationId: getImage
+      parameters:
+        - name: file
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: Success
+  /api/webhooks/square:
+    post:
+      summary: Square Payment Webhook
+      operationId: squareWebhook
+      x-google-backend:
+        address: https://YOUR_CLOUD_RUN_HOST/api/webhooks/square
+        deadline: 30.0
+      responses:
+        '200':
+          description: Success
+
+
