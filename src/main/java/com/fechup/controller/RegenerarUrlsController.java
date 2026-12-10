@@ -104,7 +104,7 @@ public class RegenerarUrlsController {
                 }
 
             } catch (Exception e) {
-                System.err.println("❌ Error regenerando URL: " + e.getMessage());
+                System.err.println("Error regenerando URL: " + e.getMessage());
             }
         }
 

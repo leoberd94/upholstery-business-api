@@ -42,7 +42,7 @@ public class InvoiceService {
 
         Invoice invoice = Invoice.builder()
                 .invoiceNumber(generateInvoiceNumber())
-                .trackingToken(UUID.randomUUID().toString()) // ✅ GENERAR EXPLÍCITAMENTE
+                .trackingToken(UUID.randomUUID().toString()) // GENERAR EXPLÍCITAMENTE
                 .publicPaymentToken(UUID.randomUUID().toString())
                 .paymentTokenExpiresAt(LocalDateTime.now().plusDays(90))
                 .customer(customer)
@@ -54,7 +54,7 @@ public class InvoiceService {
                 .paidAmount(BigDecimal.ZERO)
                 .build();
 
-        // ✅ CASO 1: Si se crea desde un Estimate aceptado
+        // CASO 1: Si se crea desde un Estimate aceptado
         if (request.getEstimateId() != null) {
             Estimate estimate = estimateRepository.findById(request.getEstimateId())
                     .orElseThrow(() -> new RuntimeException("Estimate not found"));
@@ -86,7 +86,7 @@ public class InvoiceService {
             estimateRepository.save(estimate);
 
         } else {
-            // ✅ CASO 2: Creación manual
+            // CASO 2: Creación manual
             if (request.getLineItems() != null && !request.getLineItems().isEmpty()) {
                 for (int i = 0; i < request.getLineItems().size(); i++) {
                     LineItemRequest itemReq = request.getLineItems().get(i);
@@ -109,7 +109,7 @@ public class InvoiceService {
 
         invoice.calculateTotals();
 
-        // ✅ NUEVO: Aplicar el 3% automáticamente
+        // NUEVO: Aplicar el 3% automáticamente
         applyProcessingFee(invoice);
 
         invoice = invoiceRepository.save(invoice);
@@ -163,7 +163,7 @@ public class InvoiceService {
 
         invoice.calculateTotals();
 
-        // ✅ NUEVO: Aplicar el 3% automáticamente
+        // NUEVO: Aplicar el 3% automáticamente
         applyProcessingFee(invoice);
 
         invoice = invoiceRepository.save(invoice);
@@ -345,7 +345,7 @@ public class InvoiceService {
     }
 
     // ==========================================
-    // ✅ NUEVO MÉTODO: Aplicar Processing Fee
+    // NUEVO MÉTODO: Aplicar Processing Fee
     // ==========================================
     /**
      * Aplica el processing fee (3%) al total de la factura
@@ -354,7 +354,7 @@ public class InvoiceService {
     private void applyProcessingFee(Invoice invoice) {
         // Verificar si está habilitado en la configuración
         if (!invoiceConfig.isIncludeProcessingFee()) {
-            // ✅ IMPORTANTE: Asegurar que remainingAmount esté sincronizado incluso sin fee
+            // IMPORTANTE: Asegurar que remainingAmount esté sincronizado incluso sin fee
             BigDecimal paid = invoice.getPaidAmount() != null ? invoice.getPaidAmount() : BigDecimal.ZERO;
             invoice.setRemainingAmount(invoice.getTotal().subtract(paid));
             return;
@@ -383,7 +383,7 @@ public class InvoiceService {
         BigDecimal paid = invoice.getPaidAmount() != null ? invoice.getPaidAmount() : BigDecimal.ZERO;
         invoice.setRemainingAmount(newTotal.subtract(paid));
 
-        log.info("✅ Processing fee aplicado: {} -> Total final: {}", processingFee, newTotal);
+        log.info("Processing fee aplicado: {} -> Total final: {}", processingFee, newTotal);
     }
 
     public InvoiceResponse toResponse(Invoice invoice) {

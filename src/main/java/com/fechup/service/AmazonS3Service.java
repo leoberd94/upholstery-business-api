@@ -25,9 +25,9 @@ public class AmazonS3Service {
 
     public AmazonS3Service(S3Client s3Client) {
         this.s3Client = s3Client;
-        System.out.println("✅ Amazon S3 Service inicializado v2");
-        System.out.println("📦 Bucket: " + s3BucketName);
-        System.out.println("🌎 Region: " + region);
+        System.out.println("Amazon S3 Service inicializado v2");
+        System.out.println("Bucket: " + s3BucketName);
+        System.out.println("Region: " + region);
     }
 
     /**
@@ -59,11 +59,11 @@ public class AmazonS3Service {
                     putObjectRequest,
                     RequestBody.fromInputStream(file.getInputStream(), file.getSize()));
 
-            System.out.println("✅ Archivo subido a S3: " + objectKey);
+            System.out.println("Archivo subido a S3: " + objectKey);
             return objectKey;
 
         } catch (S3Exception e) {
-            System.err.println("❌ Error al subir archivo a S3: " + e.getMessage());
+            System.err.println("Error al subir archivo a S3: " + e.getMessage());
             throw new IOException("Fallo la subida a AWS S3: " + e.getMessage(), e);
         }
     }
@@ -87,10 +87,10 @@ public class AmazonS3Service {
 
             s3Client.putObject(putObjectRequest, RequestBody.fromBytes(fileBytes));
 
-            System.out.println("✅ Subido a S3: " + key + " (" + (fileBytes.length / 1024) + " KB)");
+            System.out.println("Subido a S3: " + key + " (" + (fileBytes.length / 1024) + " KB)");
 
         } catch (S3Exception e) {
-            System.err.println("❌ Error de S3: " + e.awsErrorDetails().errorMessage());
+            System.err.println("Error de S3: " + e.awsErrorDetails().errorMessage());
             throw new IOException("Error uploading to S3: " + e.getMessage(), e);
         }
     }
@@ -107,10 +107,10 @@ public class AmazonS3Service {
 
             s3Client.deleteObject(deleteObjectRequest);
 
-            System.out.println("✅ Objeto S3 eliminado: " + objectKey);
+            System.out.println("Objeto S3 eliminado: " + objectKey);
 
         } catch (S3Exception e) {
-            System.err.println("❌ Error al eliminar objeto de S3: " + e.getMessage());
+            System.err.println("Error al eliminar objeto de S3: " + e.getMessage());
         }
     }
 

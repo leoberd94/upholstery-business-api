@@ -25,21 +25,21 @@ import java.util.stream.Collectors;
 public class PaymentService {
         private final PaymentRepository paymentRepository;
         private final InvoiceRepository invoiceRepository;
-        private final EmailService emailService; // ✅ AÑADIDO
+        private final EmailService emailService; // AÑADIDO
         private final PaymentNotificacionService notificationService;
 
         /**
-         * ✅ VERSIÓN CORREGIDA - Registrar un nuevo pago
+         * VERSIÓN CORREGIDA - Registrar un nuevo pago
          */
         @Transactional
         public PaymentResponse createPayment(PaymentRequest request) {
-                log.info("🔵 Iniciando createPayment para invoice {}", request.getInvoiceId());
+                log.info("Iniciando createPayment para invoice {}", request.getInvoiceId());
 
                 // 1. Buscar la invoice
                 Invoice invoice = invoiceRepository.findById(request.getInvoiceId())
                                 .orElseThrow(() -> new RuntimeException("Invoice not found"));
 
-                log.info("📊 Estado ANTES del pago - Total: {}, Paid: {}, Remaining: {}, Status: {}",
+                log.info("Estado ANTES del pago - Total: {}, Paid: {}, Remaining: {}, Status: {}",
                                 invoice.getTotal(),
                                 invoice.getPaidAmount(),
                                 invoice.getRemainingAmount(),
@@ -74,29 +74,29 @@ public class PaymentService {
                 // 4. Validar
                 payment.validate();
 
-                // 5. ✅ CRÍTICO: GUARDAR EL PAGO PRIMERO
+                // 5. CRÍTICO: GUARDAR EL PAGO PRIMERO
                 payment = paymentRepository.save(payment);
-                log.info("💾 Pago guardado en memoria con ID: {}", payment.getId());
+                log.info("Pago guardado en memoria con ID: {}", payment.getId());
 
-                // 6. ✅ CRÍTICO: FLUSH para forzar escritura inmediata en BD
+                // 6. CRÍTICO: FLUSH para forzar escritura inmediata en BD
                 paymentRepository.flush();
-                log.info("✅ Flush ejecutado - pago confirmado en BD");
+                log.info("Flush ejecutado - pago confirmado en BD");
 
-                // 7. ✅ AHORA SÍ actualizar la invoice (el query verá el pago)
+                // 7. AHORA SÍ actualizar la invoice (el query verá el pago)
                 updateInvoiceAfterPayment(invoice);
 
-                // ✅ NUEVO: Enviar notificación de pago recibido (siempre)
+                // NUEVO: Enviar notificación de pago recibido (siempre)
                 // Sustituye a la lógica de umbral del 30% para informar saldo pendiente o
                 // agradecimiento final
                 try {
                         emailService.notificarPagoRecibido(invoice, payment);
-                        log.info("✅ Notificación de pago enviada para invoice {}", invoice.getInvoiceNumber());
+                        log.info("Notificación de pago enviada para invoice {}", invoice.getInvoiceNumber());
                 } catch (Exception e) {
-                        log.error("❌ Error al enviar notificación de pago: {}", e.getMessage());
+                        log.error("Error al enviar notificación de pago: {}", e.getMessage());
                         // No fallar el pago si el email falla
                 }
 
-                log.info("✅ Payment created successfully: {} for invoice {}",
+                log.info("Payment created successfully: {} for invoice {}",
                                 payment.getId(),
                                 invoice.getInvoiceNumber());
 
@@ -104,14 +104,14 @@ public class PaymentService {
         }
 
         /**
-         * ✅ Actualizar invoice después de recibir un pago
+         * Actualizar invoice después de recibir un pago
          * Este método DEBE ser llamado DESPUÉS de hacer flush() del pago
          */
         @Transactional
         public void updateInvoiceAfterPayment(Invoice invoice) {
-                log.info("🔄 Actualizando invoice {} después del pago", invoice.getInvoiceNumber());
+                log.info("Actualizando invoice {} después del pago", invoice.getInvoiceNumber());
 
-                // ✅ Calcular el total pagado desde la BD usando el query
+                // Calcular el total pagado desde la BD usando el query
                 // IMPORTANTE: Este query ahora SÍ incluye el pago recién guardado porque
                 // hicimos flush()
                 BigDecimal totalPaid = paymentRepository.sumPaidAmountByInvoiceId(invoice.getId());
@@ -119,36 +119,36 @@ public class PaymentService {
                         totalPaid = BigDecimal.ZERO;
                 }
 
-                log.info("💰 Total pagado calculado desde BD: {}", totalPaid);
-                log.info("💰 Total de la factura: {}", invoice.getTotal());
+                log.info("Total pagado calculado desde BD: {}", totalPaid);
+                log.info("Total de la factura: {}", invoice.getTotal());
 
-                // ✅ Actualizar paidAmount
+                // Actualizar paidAmount
                 invoice.setPaidAmount(totalPaid);
-                log.info("✅ paidAmount actualizado a: {}", totalPaid);
+                log.info("paidAmount actualizado a: {}", totalPaid);
 
-                // ✅ Calcular remainingAmount
+                // Calcular remainingAmount
                 BigDecimal remaining = invoice.getTotal().subtract(totalPaid);
                 invoice.setRemainingAmount(remaining.max(BigDecimal.ZERO));
-                log.info("✅ remainingAmount calculado: {}", remaining);
+                log.info("remainingAmount calculado: {}", remaining);
 
-                // ✅ Actualizar status según el saldo pendiente
+                // Actualizar status según el saldo pendiente
                 if (remaining.compareTo(BigDecimal.ZERO) <= 0) {
                         invoice.setStatus(InvoiceStatus.PAID);
                         if (invoice.getPaidAt() == null) {
                                 invoice.setPaidAt(LocalDateTime.now());
                         }
-                        log.info("✅ Invoice marcada como PAID");
+                        log.info("Invoice marcada como PAID");
 
                 } else if (totalPaid.compareTo(BigDecimal.ZERO) > 0) {
                         invoice.setStatus(InvoiceStatus.PARTIALLY_PAID);
-                        log.info("⚠️ Invoice marcada como PARTIALLY_PAID");
+                        log.info("Invoice marcada como PARTIALLY_PAID");
                 }
 
-                // ✅ Guardar cambios en la BD
+                // Guardar cambios en la BD
                 Invoice savedInvoice = invoiceRepository.save(invoice);
                 invoiceRepository.flush(); // Forzar escritura también del invoice
 
-                log.info("✅ Invoice {} actualizada en BD:", savedInvoice.getInvoiceNumber());
+                log.info("Invoice {} actualizada en BD:", savedInvoice.getInvoiceNumber());
                 log.info("   - paidAmount: {}", savedInvoice.getPaidAmount());
                 log.info("   - remainingAmount: {}", savedInvoice.getRemainingAmount());
                 log.info("   - status: {}", savedInvoice.getStatus());
@@ -266,7 +266,7 @@ public class PaymentService {
                 // Recalcular invoice
                 updateInvoiceAfterPayment(payment.getInvoice());
 
-                log.info("✅ Payment {} refunded. Refund ID: {}", paymentId, refundId);
+                log.info("Payment {} refunded. Refund ID: {}", paymentId, refundId);
 
                 return toPaymentResponse(payment);
         }

@@ -22,13 +22,13 @@ public interface RepositoryCitas extends JpaRepository<AgendarCitas, Long > {
 
         boolean existsByFechaAndHoraAndEstadoCitaNot(LocalDate fecha, LocalTime hora, EstadoCita estadoCita);
 
-        // ✅ CORREGIDO: Cambiar "Estado" por "EstadoCita"
+        // CORREGIDO: Cambiar "Estado" por "EstadoCita"
         List<AgendarCitas> findByFechaAndEstadoCitaNotOrderByHora(LocalDate fecha, EstadoCita estadoCita);
 
         @Query("SELECT c FROM AgendarCitas c WHERE c.fecha BETWEEN :inicio AND :fin AND c.estadoCita != 'CANCELADA' ORDER BY c.fecha, c.hora")
         List<AgendarCitas> obtenerCitasEnRango(@Param("inicio") LocalDate inicio, @Param("fin") LocalDate fin);
 
-        // ✅ CORREGIDO: Cambiar "Estado" por "EstadoCita"
+        // CORREGIDO: Cambiar "Estado" por "EstadoCita"
         List<AgendarCitas> findByEstadoCitaNotOrderByFechaDescHoraDesc(EstadoCita estadoCita);
 
         List<AgendarCitas> findByEmailClienteOrderByFechaDescHoraDesc(String emailCliente);
@@ -64,7 +64,7 @@ public interface RepositoryCitas extends JpaRepository<AgendarCitas, Long > {
             "GROUP BY c.utmSource, c.estadoCita")
     List<Object[]> countBySourceAndStatus();
 
-    // ✅ CORREGIDO: c.utmCampaing (sin 'p')
+    // CORREGIDO: c.utmCampaing (sin 'p')
     @Query("SELECT COUNT(c) FROM AgendarCitas c " +
             "WHERE c.utmCampaing = :campaing " +
             "AND c.estadoCita = 'CONFIRMADA'")

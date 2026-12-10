@@ -33,7 +33,7 @@ public class PaymentResponse {
     private String orderId;
     private String receiptUrl;
 
-    // ✅ AGREGAR ESTOS CAMPOS
+    // AGREGAR ESTOS CAMPOS
     private String cardBrand;                // "VISA", "MASTERCARD", etc.
     private String last4;                    // "4242" (últimos 4 dígitos)
     private String cardInfo;                 // "VISA ending in 4242"

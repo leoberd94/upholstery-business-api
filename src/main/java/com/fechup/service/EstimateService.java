@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@Slf4j // ✅ Agregado para logs
+@Slf4j // Agregado para logs
 @Service
 @RequiredArgsConstructor
 public class EstimateService {
@@ -38,9 +38,9 @@ public class EstimateService {
     private final EstimateRepository estimateRepository;
     private final CustomerRepository customerRepository;
     private final LineItemRepository lineItemRepository;
-    private final InvoiceRepository invoiceRepository; // ✅ Agregado
-    private final InvoiceService invoiceService; // ✅ Agregado
-    private final com.fechup.config.InvoiceConfigProperties invoiceConfig; // ✅ Inyectado
+    private final InvoiceRepository invoiceRepository; // Agregado
+    private final InvoiceService invoiceService; // Agregado
+    private final com.fechup.config.InvoiceConfigProperties invoiceConfig; // Inyectado
 
     @Autowired(required = false)
     private EmailService emailService;
@@ -310,11 +310,11 @@ public class EstimateService {
     }
 
     // ==========================================
-    // ✅ NUEVOS MÉTODOS PARA CONVERTIR A INVOICE
+    // NUEVOS MÉTODOS PARA CONVERTIR A INVOICE
     // ==========================================
     @Transactional
-    public InvoiceResponse convertToInvoiceByToken(String token) { // ✅ Nombre diferente
-        log.info("🔄 Iniciando conversión de Estimate con token {} a Invoice", token);
+    public InvoiceResponse convertToInvoiceByToken(String token) { // Nombre diferente
+        log.info("Iniciando conversión de Estimate con token {} a Invoice", token);
 
         Estimate estimate = estimateRepository.findByTrackingToken(token)
                 .orElseThrow(() -> new RuntimeException("Estimate not found with token: " + token));
@@ -341,11 +341,11 @@ public class EstimateService {
 
         InvoiceResponse invoice = invoiceService.createInvoice(invoiceRequest);
 
-        log.info("✅ Invoice {} creado desde Estimate {}",
+        log.info("Invoice {} creado desde Estimate {}",
                 invoice.getInvoiceNumber(),
                 estimate.getEstimateNumber());
 
-        // ✅ NUEVO: Enviar email automático al cliente cuando acepta y se genera la
+        // NUEVO: Enviar email automático al cliente cuando acepta y se genera la
         // factura
         if (emailService != null) {
             try {
@@ -354,10 +354,10 @@ public class EstimateService {
                 emailRequest.setSubject("Your invoice is ready!");
 
                 emailService.sendInvoice(invoice.getId(), emailRequest);
-                log.info("📧 Email de invoice enviado automáticamente por aceptación pública a: {}",
+                log.info("Email de invoice enviado automáticamente por aceptación pública a: {}",
                         estimate.getCustomer().getEmailCustomer());
             } catch (Exception e) {
-                log.error("⚠️ Error al enviar email automático de invoice tras aceptación pública: {}", e.getMessage());
+                log.error("Error al enviar email automático de invoice tras aceptación pública: {}", e.getMessage());
                 // No lanzamos excepción para no romper el flujo del cliente, pero lo logueamos
             }
         }
@@ -371,7 +371,7 @@ public class EstimateService {
      */
     @Transactional
     public InvoiceResponse convertToInvoice(Long estimateId, LocalDate dueDate) {
-        log.info("🔄 Iniciando conversión de Estimate {} a Invoice", estimateId);
+        log.info("Iniciando conversión de Estimate {} a Invoice", estimateId);
 
         // 1. Verificar que el estimate existe y está ACCEPTED
         Estimate estimate = estimateRepository.findById(estimateId)
@@ -392,7 +392,7 @@ public class EstimateService {
         // 3. Crear InvoiceRequest usando los datos del estimate
         InvoiceRequest invoiceRequest = InvoiceRequest.builder()
                 .customerId(estimate.getCustomer().getId())
-                .estimateId(estimateId) // ✅ Esto hace que InvoiceService copie los line items
+                .estimateId(estimateId) // Esto hace que InvoiceService copie los line items
                 .issueDate(LocalDate.now())
                 .dueDate(dueDate != null ? dueDate : LocalDate.now().plusDays(30))
                 .notes(estimate.getNotes())
@@ -407,7 +407,7 @@ public class EstimateService {
         // - Marca estimate como CONVERTED
         InvoiceResponse invoice = invoiceService.createInvoice(invoiceRequest);
 
-        log.info("✅ Invoice {} creado desde Estimate {}",
+        log.info("Invoice {} creado desde Estimate {}",
                 invoice.getInvoiceNumber(),
                 estimate.getEstimateNumber());
 
@@ -418,10 +418,10 @@ public class EstimateService {
                 emailRequest.setSubject("Your invoice is ready!");
 
                 emailService.sendInvoice(invoice.getId(), emailRequest);
-                log.info("📧 Email de invoice enviado automáticamente a: {}",
+                log.info("Email de invoice enviado automáticamente a: {}",
                         estimate.getCustomer().getEmailCustomer());
             } catch (Exception e) {
-                log.error("⚠️ Error al enviar email automático de invoice: {}", e.getMessage());
+                log.error("Error al enviar email automático de invoice: {}", e.getMessage());
                 // No lanzar excepción - el invoice ya está creado
             }
         }
@@ -464,7 +464,7 @@ public class EstimateService {
     }
 
     // ==========================================
-    // ✅ MÉTODO PARA APLICAR PROCESING FEE (3%)
+    // MÉTODO PARA APLICAR PROCESING FEE (3%)
     // ==========================================
     private void applyProcessingFee(Estimate estimate) {
         if (!invoiceConfig.isIncludeProcessingFee()) {
@@ -489,7 +489,7 @@ public class EstimateService {
 
         estimate.setTotal(newTotal);
 
-        log.info("✅ Processing fee aplicado a Estimate: {} -> Total final: {}", processingFee, newTotal);
+        log.info("Processing fee aplicado a Estimate: {} -> Total final: {}", processingFee, newTotal);
     }
 
     // ==========================================

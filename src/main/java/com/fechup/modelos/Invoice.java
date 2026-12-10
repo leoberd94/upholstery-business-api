@@ -112,7 +112,7 @@ public class Invoice {
     private String pendingOrderId;
 
     // ==========================================
-    // ✅ CAMBIO 1: @PrePersist - Solo inicializar
+    // CAMBIO 1: @PrePersist - Solo inicializar
     // ==========================================
     @PrePersist
     protected void onCreate() {
@@ -127,7 +127,7 @@ public class Invoice {
             paymentTokenExpiresAt = LocalDateTime.now().plusDays(90);
         }
 
-        // ✅ Solo inicializar valores por defecto
+        // Solo inicializar valores por defecto
         if (paidAmount == null) {
             paidAmount = BigDecimal.ZERO;
         }
@@ -137,12 +137,12 @@ public class Invoice {
     }
 
     // ==========================================
-    // ✅ CAMBIO 2: @PreUpdate - NO calcular nada
+    // CAMBIO 2: @PreUpdate - NO calcular nada
     // ==========================================
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
-        // ✅ CRÍTICO: NO llamar a calculateRemainingAmount() ni calculateTotals()
+        // CRÍTICO: NO llamar a calculateRemainingAmount() ni calculateTotals()
         // Esos cálculos se hacen manualmente en los servicios
     }
 
@@ -151,14 +151,14 @@ public class Invoice {
     }
 
     // ==========================================
-    // ✅ CAMBIO 3: calculateTotals() - NO toca paidAmount ni remainingAmount
+    // CAMBIO 3: calculateTotals() - NO toca paidAmount ni remainingAmount
     // ==========================================
     /**
      * Calcula SOLO los totales basados en line items
      * NO modifica paidAmount ni remainingAmount
      */
     /**
-     * ✅ MODIFICAR: Calcular totales CON processing fee incluido
+     * MODIFICAR: Calcular totales CON processing fee incluido
      */
     public void calculateTotals() {
         if (lineItems == null || lineItems.isEmpty()) {
@@ -207,7 +207,7 @@ public class Invoice {
     }
 
     // ==========================================
-    // ✅ CAMBIO 4: getRemainingAmount() - Solo devuelve el valor
+    // CAMBIO 4: getRemainingAmount() - Solo devuelve el valor
     // ==========================================
     /**
      * Getter que devuelve remainingAmount sin recalcular
@@ -220,7 +220,7 @@ public class Invoice {
     }
 
     // ==========================================
-    // ✅ CAMBIO 5: Setters explícitos
+    // CAMBIO 5: Setters explícitos
     // ==========================================
     public void setPaidAmount(BigDecimal paidAmount) {
         this.paidAmount = paidAmount != null ? paidAmount : BigDecimal.ZERO;
@@ -255,7 +255,7 @@ public class Invoice {
     }
 
     // ==========================================
-    // ❌ CAMBIO 6: ELIMINAR o marcar como @Deprecated
+    // CAMBIO 6: ELIMINAR o marcar como @Deprecated
     // ==========================================
     /**
      * @deprecated Usar PaymentService.createPayment() en su lugar

@@ -41,7 +41,7 @@ public class QuoteService {
 
     private final String S3_BASE_URL_FORMAT = "https://%s.s3.%s.amazonaws.com/";
 
-    // ✅ HELPER METHOD MEJORADO - Construir URL completa
+    // HELPER METHOD MEJORADO - Construir URL completa
     private String buildFullUrlIfNeeded(String imageUrl) {
         if (imageUrl == null || imageUrl.isEmpty()) {
             return imageUrl;
@@ -57,7 +57,7 @@ public class QuoteService {
         return s3BaseUrl + imageUrl;
     }
 
-    // ✅ HELPER METHOD - Transformar quote con URLs completas
+    // HELPER METHOD - Transformar quote con URLs completas
     private FormularioCotizacion withFullUrls(FormularioCotizacion quote) {
         if (quote == null) {
             return null;
@@ -72,7 +72,7 @@ public class QuoteService {
         return quote;
     }
 
-    // ✅ HELPER METHOD NUEVO - Extraer solo las keys de S3 (sin URL completa)
+    // HELPER METHOD NUEVO - Extraer solo las keys de S3 (sin URL completa)
     private String extractS3Key(String imageUrl) {
         if (imageUrl == null || imageUrl.isEmpty()) {
             return imageUrl;
@@ -98,10 +98,10 @@ public class QuoteService {
             }
 
             // Si nada funciona, retornar la URL original y loggear el problema
-            System.err.println("⚠️ No se pudo extraer S3 key de: " + imageUrl);
+            System.err.println("No se pudo extraer S3 key de: " + imageUrl);
             return imageUrl;
         } catch (Exception e) {
-            System.err.println("⚠️ Error extrayendo S3 key de: " + imageUrl);
+            System.err.println("Error extrayendo S3 key de: " + imageUrl);
             e.printStackTrace();
             return imageUrl;
         }
@@ -123,7 +123,7 @@ public class QuoteService {
             customer.setZipCode(quote.getZipCode());
             customer.setActive(true);
 
-            System.out.println("✅ Actualizando customer existente: " + customer.getEmailCustomer());
+            System.out.println("Actualizando customer existente: " + customer.getEmailCustomer());
         } else {
             // Si no existe, crear uno nuevo
             customer = Customer.builder()
@@ -139,7 +139,7 @@ public class QuoteService {
                     .active(true)
                     .build();
 
-            System.out.println("✅ Creando nuevo customer: " + customer.getEmailCustomer());
+            System.out.println("Creando nuevo customer: " + customer.getEmailCustomer());
         }
 
         // Guardar y retornar
@@ -148,7 +148,7 @@ public class QuoteService {
 
     public FormularioCotizacion createQuote(FormularioCotizacion quote) {
         try {
-            // ✅ IMPORTANTE: Asegurar que las imágenes se guarden como keys, no URLs
+            // IMPORTANTE: Asegurar que las imágenes se guarden como keys, no URLs
             if (quote.getImages() != null && !quote.getImages().isEmpty()) {
                 List<String> s3Keys = quote.getImages().stream()
                         .map(this::extractS3Key)
@@ -162,9 +162,9 @@ public class QuoteService {
             // ⭐ NUEVO: Crear o actualizar Customer automáticamente
             try {
                 Customer customer = crearOActualizarCustomer(savedQuote);
-                System.out.println("✅ Customer procesado desde quote: " + customer.getId());
+                System.out.println("Customer procesado desde quote: " + customer.getId());
             } catch (Exception e) {
-                System.err.println("⚠️ Error al crear/actualizar customer: " + e.getMessage());
+                System.err.println("Error al crear/actualizar customer: " + e.getMessage());
                 // No lanzar excepción - permitir que la quote se cree aunque falle el customer
             }
 
@@ -172,14 +172,14 @@ public class QuoteService {
             try {
                 emailService.notificarNuevaCotizacion(savedQuote);
             } catch (Exception e) {
-                System.err.println("⚠️ Error sending email: " + e.getMessage());
+                System.err.println("Error sending email: " + e.getMessage());
             }
 
             // Retornar con URLs completas para el frontend
             return withFullUrls(savedQuote);
 
         } catch (Exception e) {
-            System.err.println("❌ Error creating quote: " + e.getMessage());
+            System.err.println("Error creating quote: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error creating quote: " + e.getMessage());
         }
@@ -193,7 +193,7 @@ public class QuoteService {
                     .map(this::withFullUrls)
                     .collect(Collectors.toList());
         } catch (Exception e) {
-            System.err.println("❌ Error getting all quotes: " + e.getMessage());
+            System.err.println("Error getting all quotes: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error getting quotes: " + e.getMessage());
         }
@@ -201,32 +201,32 @@ public class QuoteService {
 
     public FormularioCotizacion getQuoteById(Long id) {
         try {
-            System.out.println("🔍 Buscando quote con ID: " + id);
+            System.out.println("Buscando quote con ID: " + id);
 
             FormularioCotizacion quote = quoteRepository.findById(id)
                     .orElseThrow(() -> new RuntimeException("Quote not found with id: " + id));
 
-            System.out.println("✅ Quote encontrado: " + quote.getFullName());
+            System.out.println("Quote encontrado: " + quote.getFullName());
 
-            // 🔍 DEBUG: Ver qué imágenes tiene almacenadas
+            // DEBUG: Ver qué imágenes tiene almacenadas
             if (quote.getImages() != null) {
-                System.out.println("📸 Imágenes almacenadas en DB:");
+                System.out.println("Imágenes almacenadas en DB:");
                 quote.getImages().forEach(img -> System.out.println("  - " + img));
             }
 
             // Retornar con URLs completas
             FormularioCotizacion result = withFullUrls(quote);
 
-            // 🔍 DEBUG: Ver qué URLs se están generando
+            // DEBUG: Ver qué URLs se están generando
             if (result.getImages() != null) {
-                System.out.println("🌐 URLs generadas para frontend:");
+                System.out.println("URLs generadas para frontend:");
                 result.getImages().forEach(url -> System.out.println("  - " + url));
             }
 
             return result;
 
         } catch (Exception e) {
-            System.err.println("❌ Error getting quote by ID: " + e.getMessage());
+            System.err.println("Error getting quote by ID: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error getting quote: " + e.getMessage());
         }
@@ -244,9 +244,9 @@ public class QuoteService {
                 // Subir archivo y obtener la key
                 String objectKey = s3Service.uploadFile(file, S3_QUOTE_FOLDER);
                 imageKeys.add(objectKey);
-                System.out.println("✅ Imagen subida con key: " + objectKey);
+                System.out.println("Imagen subida con key: " + objectKey);
             } catch (Exception e) {
-                System.err.println("❌ Error subiendo imagen: " + e.getMessage());
+                System.err.println("Error subiendo imagen: " + e.getMessage());
                 throw new IOException("Error uploading image: " + e.getMessage());
             }
         }
@@ -262,7 +262,7 @@ public class QuoteService {
                     .map(this::withFullUrls)
                     .collect(Collectors.toList());
         } catch (Exception e) {
-            System.err.println("❌ Error getting quotes by status: " + e.getMessage());
+            System.err.println("Error getting quotes by status: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error getting quotes by status: " + e.getMessage());
         }
@@ -306,7 +306,7 @@ public class QuoteService {
             if (quoteDetails.getAdditionalComments() != null)
                 quote.setAdditionalComments(quoteDetails.getAdditionalComments());
 
-            // ✅ Actualizar imágenes si vienen en el request
+            // Actualizar imágenes si vienen en el request
             if (quoteDetails.getImages() != null) {
                 // Extraer solo las keys de S3, por si vienen URLs completas
                 List<String> s3Keys = quoteDetails.getImages().stream()
@@ -316,21 +316,21 @@ public class QuoteService {
             }
 
             FormularioCotizacion saved = quoteRepository.save(quote);
-            System.out.println("✅ Quote actualizado: " + id);
+            System.out.println("Quote actualizado: " + id);
 
             // ⭐ NUEVO: Actualizar Customer también
             try {
                 Customer customer = crearOActualizarCustomer(saved);
-                System.out.println("✅ Customer actualizado desde quote: " + customer.getId());
+                System.out.println("Customer actualizado desde quote: " + customer.getId());
             } catch (Exception e) {
-                System.err.println("⚠️ Error al actualizar customer: " + e.getMessage());
+                System.err.println("Error al actualizar customer: " + e.getMessage());
             }
 
             // Retornar con URLs completas
             return withFullUrls(saved);
 
         } catch (Exception e) {
-            System.err.println("❌ Error updating quote: " + e.getMessage());
+            System.err.println("Error updating quote: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error updating quote: " + e.getMessage());
         }
@@ -344,12 +344,12 @@ public class QuoteService {
             quote.setStatus(status);
             FormularioCotizacion saved = quoteRepository.save(quote);
 
-            System.out.println("✅ Status actualizado para quote " + id + ": " + status);
+            System.out.println("Status actualizado para quote " + id + ": " + status);
 
             return withFullUrls(saved);
 
         } catch (Exception e) {
-            System.err.println("❌ Error updating quote status: " + e.getMessage());
+            System.err.println("Error updating quote status: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error updating quote status: " + e.getMessage());
         }
@@ -357,7 +357,7 @@ public class QuoteService {
 
     public void deleteQuote(Long id) {
         try {
-            System.out.println("🗑️ Intentando eliminar quote: " + id);
+            System.out.println("Intentando eliminar quote: " + id);
 
             FormularioCotizacion quote = quoteRepository.findById(id)
                     .orElseThrow(() -> new RuntimeException("Quote not found with id: " + id));
@@ -369,18 +369,18 @@ public class QuoteService {
                         // Extraer la key de S3
                         String imageKey = extractS3Key(imageUrl);
                         s3Service.deleteFile(imageKey);
-                        System.out.println("✅ Imagen eliminada de S3: " + imageKey);
+                        System.out.println("Imagen eliminada de S3: " + imageKey);
                     } catch (Exception e) {
-                        System.err.println("⚠️ Error borrando imagen en S3: " + e.getMessage());
+                        System.err.println("Error borrando imagen en S3: " + e.getMessage());
                     }
                 }
             }
 
             quoteRepository.delete(quote);
-            System.out.println("✅ Quote eliminado: " + id);
+            System.out.println("Quote eliminado: " + id);
 
         } catch (Exception e) {
-            System.err.println("❌ Error deleting quote: " + e.getMessage());
+            System.err.println("Error deleting quote: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error deleting quote: " + e.getMessage());
         }
@@ -396,13 +396,13 @@ public class QuoteService {
                 successCount++;
             } catch (Exception e) {
                 errorCount++;
-                System.err.println("⚠️ Error borrando quote " + id + ": " + e.getMessage());
+                System.err.println("Error borrando quote " + id + ": " + e.getMessage());
             }
         }
 
-        System.out.println("✅ Quotes eliminados: " + successCount + " / " + ids.size());
+        System.out.println("Quotes eliminados: " + successCount + " / " + ids.size());
         if (errorCount > 0) {
-            System.err.println("⚠️ Errores: " + errorCount);
+            System.err.println("Errores: " + errorCount);
         }
     }
 }

@@ -80,10 +80,10 @@ public class PdfService {
 
                         document.close();
 
-                        log.info("✅ PDF generado para invoice: {}", invoice.getInvoiceNumber());
+                        log.info("PDF generado para invoice: {}", invoice.getInvoiceNumber());
 
                 } catch (Exception e) {
-                        log.error("❌ Error generando PDF: {}", e.getMessage());
+                        log.error("Error generando PDF: {}", e.getMessage());
                         throw new IOException("Error generating PDF: " + e.getMessage());
                 }
 
@@ -126,10 +126,10 @@ public class PdfService {
 
                         document.close();
 
-                        log.info("✅ PDF generado para estimate: {}", estimate.getEstimateNumber());
+                        log.info("PDF generado para estimate: {}", estimate.getEstimateNumber());
 
                 } catch (Exception e) {
-                        log.error("❌ Error generando PDF de estimate: {}", e.getMessage());
+                        log.error("Error generando PDF de estimate: {}", e.getMessage());
                         throw new IOException("Error generating Estimate PDF: " + e.getMessage());
                 }
 
@@ -151,7 +151,7 @@ public class PdfService {
                         Image logo = new Image(imageData).setHeight(50).setAutoScale(false).setMarginBottom(5);
                         leftCell.add(logo);
                 } catch (Exception e) {
-                        log.warn("⚠️ Logo no encontrado: {}", e.getMessage());
+                        log.warn("Logo no encontrado: {}", e.getMessage());
                         leftCell.add(new Paragraph("upholstery")
                                         .setFont(boldFont)
                                         .setFontSize(32)

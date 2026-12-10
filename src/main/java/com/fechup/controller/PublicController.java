@@ -5,7 +5,7 @@ import com.fechup.interfaces.InvoiceRepository;
 import com.fechup.modelos.Invoice;
 import com.fechup.response.EstimateResponse;
 import com.fechup.response.InvoiceResponse;
-import com.fechup.service.EmailService; // ✅ AGREGAR
+import com.fechup.service.EmailService; // AGREGAR
 import com.fechup.service.EstimateService;
 import com.fechup.service.InvoiceService;
 import com.fechup.service.PdfService;
@@ -26,7 +26,7 @@ public class PublicController {
 
     private final EstimateService estimateService;
     private final InvoiceService invoiceService;
-    private final EmailService emailService; // ✅ AGREGAR
+    private final EmailService emailService; // AGREGAR
 
     @Autowired
     private PdfService pdfService;
@@ -39,7 +39,7 @@ public class PublicController {
             @RequestHeader(value = "User-Agent", required = false) String userAgent,
             @RequestHeader(value = "X-Forwarded-For", required = false) String ipAddress) {
 
-        // ✅ Registrar en EmailTracking
+        // Registrar en EmailTracking
         emailService.trackEmailOpen(token, userAgent, ipAddress);
 
         EstimateResponse estimate = estimateService.getEstimateByToken(token);
@@ -61,7 +61,7 @@ public class PublicController {
 
     @PostMapping("/estimates/convert-to-invoice/{token}")
     public ResponseEntity<InvoiceResponse> convertEstimateToInvoicePublic(@PathVariable String token) {
-        return ResponseEntity.ok(estimateService.convertToInvoiceByToken(token)); // ✅ Usar el método renombrado
+        return ResponseEntity.ok(estimateService.convertToInvoiceByToken(token)); // Usar el método renombrado
     }
 
     @GetMapping("/invoices/view/{token}")
@@ -70,7 +70,7 @@ public class PublicController {
             @RequestHeader(value = "User-Agent", required = false) String userAgent,
             @RequestHeader(value = "X-Forwarded-For", required = false) String ipAddress) {
 
-        // ✅ Registrar en EmailTracking
+        // Registrar en EmailTracking
         emailService.trackEmailOpen(token, userAgent, ipAddress);
 
         InvoiceResponse invoice = invoiceService.getInvoiceByToken(token);

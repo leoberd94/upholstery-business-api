@@ -65,9 +65,9 @@ public class PublicPaymentService {
 
     @Transactional
     public String createPublicCheckoutLink(String token, BigDecimal customAmount) {
-        log.info("🚀 === INICIO createPublicCheckoutLink ===");
-        log.info("🚀 Token: {}", token);
-        log.info("🚀 Custom amount: {}", customAmount);
+        log.info("=== INICIO createPublicCheckoutLink ===");
+        log.info("Token: {}", token);
+        log.info("Custom amount: {}", customAmount);
 
         Invoice invoice = invoiceRepository.findByPublicPaymentToken(token)
                 .or(() -> invoiceRepository.findByTrackingToken(token))
@@ -75,11 +75,11 @@ public class PublicPaymentService {
 
         BigDecimal remainingAmount = invoice.getRemainingAmount();
 
-        log.info("🚀 Invoice ID: {}", invoice.getId());
-        log.info("🚀 Invoice Number: {}", invoice.getInvoiceNumber());
-        log.info("🚀 Invoice Total: {}", invoice.getTotal());
-        log.info("🚀 Invoice Remaining Amount: {}", remainingAmount);
-        log.info("🚀 Invoice Paid Amount: {}", invoice.getPaidAmount());
+        log.info("Invoice ID: {}", invoice.getId());
+        log.info("Invoice Number: {}", invoice.getInvoiceNumber());
+        log.info("Invoice Total: {}", invoice.getTotal());
+        log.info("Invoice Remaining Amount: {}", remainingAmount);
+        log.info("Invoice Paid Amount: {}", invoice.getPaidAmount());
 
         if (remainingAmount == null || remainingAmount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new RuntimeException("Esta factura ya está pagada o no tiene saldo");
@@ -89,33 +89,33 @@ public class PublicPaymentService {
         boolean isFirstPayment = invoice.getPaidAmount() == null
                 || invoice.getPaidAmount().compareTo(BigDecimal.ZERO) == 0;
 
-        log.info("🚀 ¿Es el primer pago? {}", isFirstPayment);
+        log.info("¿Es el primer pago? {}", isFirstPayment);
 
         // ⭐ SOLO calcular mínimo del 30% si es el PRIMER pago
         BigDecimal minimumPayment = null;
         if (isFirstPayment) {
             minimumPayment = invoice.getTotal().multiply(new BigDecimal("0.50"))
                     .setScale(2, RoundingMode.HALF_UP);
-            log.info("🚀 Primer pago - Mínimo requerido (30%): ${}", minimumPayment);
+            log.info("Primer pago - Mínimo requerido (30%): ${}", minimumPayment);
         } else {
-            log.info("🚀 Pago subsecuente - Sin mínimo requerido");
+            log.info("Pago subsecuente - Sin mínimo requerido");
         }
 
-        // ✅ REDONDEAR customAmount a 2 decimales
+        // REDONDEAR customAmount a 2 decimales
         BigDecimal amountToPay;
         if (customAmount != null) {
             amountToPay = customAmount.setScale(2, RoundingMode.HALF_UP);
-            log.info("🚀 Amount redondeado de {} a {}", customAmount, amountToPay);
+            log.info("Amount redondeado de {} a {}", customAmount, amountToPay);
         } else {
             amountToPay = remainingAmount;
         }
 
-        log.info("🚀 Amount to pay FINAL: {}", amountToPay);
+        log.info("Amount to pay FINAL: {}", amountToPay);
 
         long amountInCents = amountToPay.multiply(new BigDecimal("100")).longValue();
         long remainingInCents = remainingAmount.multiply(new BigDecimal("100")).longValue();
 
-        log.info("🚀 Validación en centavos:");
+        log.info("Validación en centavos:");
         log.info("   - Amount to pay: {} centavos (${}) ", amountInCents, amountToPay);
         log.info("   - Remaining: {} centavos (${})", remainingInCents, remainingAmount);
 
@@ -131,20 +131,20 @@ public class PublicPaymentService {
                 long minimumInCents = minimumPayment.multiply(new BigDecimal("100")).longValue();
 
                 if (amountInCents < minimumInCents) {
-                    log.error("❌ PRIMER PAGO - VALIDACIÓN FALLIDA: {} < {}", amountInCents, minimumInCents);
+                    log.error("PRIMER PAGO - VALIDACIÓN FALLIDA: {} < {}", amountInCents, minimumInCents);
                     throw new RuntimeException(String.format(
                             "El primer pago debe ser mínimo del 50%% ($%.2f). Tu pago de $%.2f es insuficiente",
                             minimumPayment, amountToPay
                     ));
                 }
 
-                log.info("✅ PRIMER PAGO - VALIDACIÓN OK: {} >= {}", amountInCents, minimumInCents);
+                log.info("PRIMER PAGO - VALIDACIÓN OK: {} >= {}", amountInCents, minimumInCents);
             } else {
                 // Pagos subsecuentes: solo verificar que no exceda el remaining (opcional)
-                log.info("✅ PAGO SUBSECUENTE - Sin restricción de monto mínimo");
+                log.info("PAGO SUBSECUENTE - Sin restricción de monto mínimo");
             }
 
-            // ✅ Permitir sobrepagos (ya estaba comentado)
+            // Permitir sobrepagos (ya estaba comentado)
             // Si NO quieres permitir sobrepagos, descomenta esto:
         /*
         if (amountInCents > remainingInCents) {
@@ -164,12 +164,12 @@ public class PublicPaymentService {
                 .cancelUrl(frontendUrl + "/payments/cancel?token=" + token)
                 .build();
 
-        log.info("🚀 SquareCheckoutRequest.amount ANTES de enviar: {}", request.getAmount());
+        log.info("SquareCheckoutRequest.amount ANTES de enviar: {}", request.getAmount());
 
         String checkoutUrl = squarePaymentService.createCheckoutLink(request);
 
-        log.info("🚀 Checkout URL: {}", checkoutUrl);
-        log.info("🚀 === FIN createPublicCheckoutLink ===");
+        log.info("Checkout URL: {}", checkoutUrl);
+        log.info("=== FIN createPublicCheckoutLink ===");
 
         return checkoutUrl;
     }
@@ -196,37 +196,37 @@ public class PublicPaymentService {
         return squarePaymentService.processPayment(request);
     }
 
-    @Transactional  // ✅ CRÍTICO: Este @Transactional es ESENCIAL
+    @Transactional  // CRÍTICO: Este @Transactional es ESENCIAL
     public Map<String, Object> handlePaymentSuccess(String token, String transactionId) {
-        log.info("🎯 === handlePaymentSuccess INICIADO ===");
-        log.info("🎯 Token: {}", token);
-        log.info("🎯 Transaction ID recibido: {}", transactionId);
+        log.info("=== handlePaymentSuccess INICIADO ===");
+        log.info("Token: {}", token);
+        log.info("Transaction ID recibido: {}", transactionId);
 
         Invoice invoice = invoiceRepository.findByPublicPaymentToken(token)
                 .or(() -> invoiceRepository.findByTrackingToken(token))
                 .orElseThrow(() -> new RuntimeException("Factura no encontrada"));
 
-        log.info("✅ Invoice encontrada: ID={}, Number={}", invoice.getId(), invoice.getInvoiceNumber());
-        log.info("📦 Order ID guardado en invoice: {}", invoice.getPendingOrderId());
+        log.info("Invoice encontrada: ID={}, Number={}", invoice.getId(), invoice.getInvoiceNumber());
+        log.info("Order ID guardado en invoice: {}", invoice.getPendingOrderId());
 
         String orderIdToSearch = invoice.getPendingOrderId();
 
         if (orderIdToSearch == null || orderIdToSearch.isEmpty()) {
-            log.error("❌ No hay Order ID en la invoice");
+            log.error("No hay Order ID en la invoice");
             return buildErrorResponse(invoice);
         }
 
-        log.info("🔍 Buscando pago para Order ID: {}", orderIdToSearch);
+        log.info("Buscando pago para Order ID: {}", orderIdToSearch);
 
         if (paymentRepository.existsByOrderId(orderIdToSearch)) {
-            log.info("✅ Pago ya existe para este Order ID");
+            log.info("Pago ya existe para este Order ID");
             // Recargar invoice actualizada
             invoice = invoiceRepository.findById(invoice.getId())
                     .orElseThrow(() -> new RuntimeException("Factura no encontrada"));
             return buildSuccessResponse(invoice);
         }
 
-        log.info("🚀 Pago NO existe, buscando en Square Orders API...");
+        log.info("Pago NO existe, buscando en Square Orders API...");
 
         try {
             String url = SQUARE_API_BASE_URL + "/v2/orders/" + orderIdToSearch;
@@ -238,7 +238,7 @@ public class PublicPaymentService {
 
             HttpEntity<String> entity = new HttpEntity<>(headers);
 
-            log.info("📡 Llamando a Square Orders API: {}", url);
+            log.info("Llamando a Square Orders API: {}", url);
 
             ResponseEntity<String> response = restTemplate.exchange(
                     url,
@@ -261,13 +261,13 @@ public class PublicPaymentService {
                                 ? tender.get("payment_id").asText()
                                 : null;
 
-                        log.info("✅ Payment ID encontrado: {}", realPaymentId);
+                        log.info("Payment ID encontrado: {}", realPaymentId);
 
                         long amountCents = tender.get("amount_money").get("amount").asLong();
                         BigDecimal actualAmount = BigDecimal.valueOf(amountCents)
                                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
 
-                        log.info("💰 Monto pagado: ${}", actualAmount);
+                        log.info("Monto pagado: ${}", actualAmount);
 
                         String cardBrand = null;
                         String last4 = null;
@@ -281,8 +281,8 @@ public class PublicPaymentService {
                             }
                         }
 
-                        log.info("💳 Card: {} **** {}", cardBrand, last4);
-                        log.info("🔵 Creando PaymentRequest con invoiceId: {}", invoice.getId());
+                        log.info("Card: {} **** {}", cardBrand, last4);
+                        log.info("Creando PaymentRequest con invoiceId: {}", invoice.getId());
 
                         PaymentRequest paymentRequest = PaymentRequest.builder()
                                 .invoiceId(invoice.getId())
@@ -297,11 +297,11 @@ public class PublicPaymentService {
                                 .paymentDate(LocalDateTime.now())
                                 .build();
 
-                        log.info("🔵 PaymentRequest.invoiceId: {}", paymentRequest.getInvoiceId());
+                        log.info("PaymentRequest.invoiceId: {}", paymentRequest.getInvoiceId());
 
                         PaymentResponse createdPayment = paymentService.createPayment(paymentRequest);
 
-                        log.info("✅ PAGO REGISTRADO:");
+                        log.info("PAGO REGISTRADO:");
                         log.info("   - Payment ID: {}", createdPayment.getId());
                         log.info("   - Transaction ID: {}", realPaymentId);
                         log.info("   - Amount: ${}", actualAmount);
@@ -310,7 +310,7 @@ public class PublicPaymentService {
             }
 
         } catch (Exception e) {
-            log.error("❌ ERROR: {}", e.getMessage(), e);
+            log.error("ERROR: {}", e.getMessage(), e);
         }
 
         // Recargar invoice
@@ -321,7 +321,7 @@ public class PublicPaymentService {
     }
 
     private Map<String, Object> buildSuccessResponse(Invoice invoice) {
-        log.info("📊 Invoice final:");
+        log.info("Invoice final:");
         log.info("   - Status: {}", invoice.getStatus());
         log.info("   - Total: ${}", invoice.getTotal());
         log.info("   - Paid: ${}", invoice.getPaidAmount());

@@ -36,9 +36,9 @@ public class GoogleCalendarService {
     public GoogleCalendarService(@Autowired(required = false) Calendar calendarService) {
         this.calendarService = calendarService;
         if (calendarService == null) {
-            log.warn("⚠️ Google Calendar Service NO está disponible. Las citas solo se guardarán en la base de datos.");
+            log.warn("Google Calendar Service NO está disponible. Las citas solo se guardarán en la base de datos.");
         } else {
-            log.info("✅ Google Calendar Service está disponible y activo.");
+            log.info("Google Calendar Service está disponible y activo.");
         }
     }
 
@@ -66,11 +66,11 @@ public class GoogleCalendarService {
                     .insert(calendarId, event)
                     .execute();
 
-            log.info("✅ Evento creado en Google Calendar con ID: {}", createdEvent.getId());
+            log.info("Evento creado en Google Calendar con ID: {}", createdEvent.getId());
             return createdEvent.getId();
 
         } catch (Exception e) {
-            log.error("❌ Error al crear evento en Google Calendar para cita ID {}: {}",
+            log.error("Error al crear evento en Google Calendar para cita ID {}: {}",
                     cita.getId(), e.getMessage());
             // No lanzar excepción - permitir que la cita se guarde sin Google Calendar
             return null;
@@ -87,7 +87,7 @@ public class GoogleCalendarService {
         }
 
         if (cita.getGoogleEventId() == null) {
-            log.warn("⚠️ No se puede actualizar evento: la cita ID {} no tiene googleEventId", cita.getId());
+            log.warn("No se puede actualizar evento: la cita ID {} no tiene googleEventId", cita.getId());
             return;
         }
 
@@ -108,10 +108,10 @@ public class GoogleCalendarService {
                     .update(calendarId, cita.getGoogleEventId(), eventoActualizado)
                     .execute();
 
-            log.info("✅ Evento actualizado en Google Calendar con ID: {}", cita.getGoogleEventId());
+            log.info("Evento actualizado en Google Calendar con ID: {}", cita.getGoogleEventId());
 
         } catch (Exception e) {
-            log.error("❌ Error al actualizar evento en Google Calendar para cita ID {}: {}",
+            log.error("Error al actualizar evento en Google Calendar para cita ID {}: {}",
                     cita.getId(), e.getMessage());
             // No lanzar excepción - permitir que la cita se actualice sin Google Calendar
         }
@@ -127,7 +127,7 @@ public class GoogleCalendarService {
         }
 
         if (eventId == null || eventId.trim().isEmpty()) {
-            log.warn("⚠️ No se puede eliminar evento: eventId es nulo o vacío");
+            log.warn("No se puede eliminar evento: eventId es nulo o vacío");
             return;
         }
 
@@ -136,10 +136,10 @@ public class GoogleCalendarService {
                     .delete(calendarId, eventId)
                     .execute();
 
-            log.info("✅ Evento eliminado de Google Calendar con ID: {}", eventId);
+            log.info("Evento eliminado de Google Calendar con ID: {}", eventId);
 
         } catch (Exception e) {
-            log.error("❌ Error al eliminar evento de Google Calendar con ID {}: {}",
+            log.error("Error al eliminar evento de Google Calendar con ID {}: {}",
                     eventId, e.getMessage());
             // No lanzar excepción - permitir que la cita se elimine sin Google Calendar
         }
@@ -201,19 +201,19 @@ public class GoogleCalendarService {
     private String construirDescripcion(AgendarCitas cita) {
         StringBuilder descripcion = new StringBuilder();
 
-        descripcion.append("📋 DETALLES DE LA CITA\n\n");
+        descripcion.append("DETALLES DE LA CITA\n\n");
 
-        descripcion.append("👤 Cliente: ").append(cita.getNombreCliente()).append("\n");
-        descripcion.append("📧 Email: ").append(cita.getEmailCliente()).append("\n");
-        descripcion.append("📱 Teléfono: ").append(cita.getTelefonoCliente()).append("\n");
-        descripcion.append("🔧 Servicio: ").append(cita.getServicioCita()).append("\n");
+        descripcion.append("Cliente: ").append(cita.getNombreCliente()).append("\n");
+        descripcion.append("Email: ").append(cita.getEmailCliente()).append("\n");
+        descripcion.append("Teléfono: ").append(cita.getTelefonoCliente()).append("\n");
+        descripcion.append("Servicio: ").append(cita.getServicioCita()).append("\n");
 
         if (cita.getMensaje() != null && !cita.getMensaje().trim().isEmpty()) {
-            descripcion.append("\n📝 Notas:\n").append(cita.getMensaje()).append("\n");
+            descripcion.append("\nNotas:\n").append(cita.getMensaje()).append("\n");
         }
 
         if (cita.getDireccion() != null && !cita.getDireccion().trim().isEmpty()) {
-            descripcion.append("\n📍 Dirección:\n");
+            descripcion.append("\nDirección:\n");
             descripcion.append(cita.getDireccion()).append("\n");
             if (cita.getCiudad() != null) {
                 descripcion.append(cita.getCiudad());
@@ -227,7 +227,7 @@ public class GoogleCalendarService {
             }
         }
 
-        descripcion.append("\n🔖 Estado: ").append(cita.getEstadoCita());
+        descripcion.append("\nEstado: ").append(cita.getEstadoCita());
 
         return descripcion.toString();
     }
@@ -262,7 +262,7 @@ public class GoogleCalendarService {
      * Convierte LocalDateTime a EventDateTime de Google Calendar
      */
     private EventDateTime convertirAEventDateTime(LocalDateTime localDateTime) {
-        // ✅ CRUCIAL: Usar explícitamente la zona horaria de Florida/New York
+        // CRUCIAL: Usar explícitamente la zona horaria de Florida/New York
         ZoneId floridaZone = ZoneId.of("America/New_York");
 
         // Convertir el LocalDateTime (que viene del frontend en hora de Florida)

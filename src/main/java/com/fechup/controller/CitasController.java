@@ -218,15 +218,15 @@ public class CitasController {
 
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
-            response.put("message", "✅ Cita creada exitosamente");
+            response.put("message", "Cita creada exitosamente");
             response.put("citaId", cita.getId());
             response.put("googleEventId", cita.getGoogleEventId());
 
             if (cita.getGoogleEventId() != null) {
                 response.put("googleCalendarLink", "https://calendar.google.com/calendar/r");
-                response.put("status", "✅ Sincronizado con Google Calendar");
+                response.put("status", "Sincronizado con Google Calendar");
             } else {
-                response.put("status", "⚠️ Guardado en BD pero NO sincronizado con Google Calendar");
+                response.put("status", "Guardado en BD pero NO sincronizado con Google Calendar");
                 response.put("hint", "Revisa los logs del servidor para ver el error");
             }
 

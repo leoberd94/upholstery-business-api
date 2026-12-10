@@ -59,7 +59,7 @@ public class GalleryControllerFurniture {
     // ============================================
     @PostMapping("/upload-multiple")
     public ResponseEntity<Map<String, Object>> uploadMultipleImages(
-            @RequestParam("files") MultipartFile[] files,  // ✅ CORREGIDO: "image" → "files"
+            @RequestParam("files") MultipartFile[] files,  // CORREGIDO: "image" → "files"
             @RequestParam("titles") String[] titles,
             @RequestParam("categories") String[] categories) {
 

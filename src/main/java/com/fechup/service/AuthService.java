@@ -25,7 +25,7 @@ public class AuthService {
 
 
 
-    // 🔹 Registro de un nuevo administrador
+    // Registro de un nuevo administrador
     public AuthResponse register(RegisterRequest request) {
         Administrador admin = Administrador.builder()
                 .name(request.getName())
@@ -42,7 +42,7 @@ public class AuthService {
                 .build();
     }
 
-    // 🔹 Login existente
+    // Login existente
     public AuthResponse login(LoginRequest request) {
         // Verificamos usuario y contraseña
         authManager.authenticate(

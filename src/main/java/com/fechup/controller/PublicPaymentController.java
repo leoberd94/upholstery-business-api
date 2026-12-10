@@ -46,7 +46,7 @@ public class PublicPaymentController {
         }
     }
 
-    // ✅ PAGO COMPLETO (100% del saldo)
+    // PAGO COMPLETO (100% del saldo)
     @PostMapping("/{token}/checkout")
     public ResponseEntity<?> createPublicCheckout(@PathVariable String token) {
         try {
@@ -62,7 +62,7 @@ public class PublicPaymentController {
         }
     }
 
-    // ✅ PAGO PERSONALIZADO (mínimo 30%)
+    // PAGO PERSONALIZADO (mínimo 30%)
     @PostMapping("/{token}/checkout/custom")
     public ResponseEntity<?> createCustomCheckout(
             @PathVariable String token,

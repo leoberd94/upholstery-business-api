@@ -32,7 +32,7 @@ public class Estimate {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    @Builder.Default // ✅ SOLUCIÓN
+    @Builder.Default // SOLUCIÓN
     private EstimateStatus status = EstimateStatus.DRAFT;
 
     @Column(nullable = false)
@@ -43,23 +43,23 @@ public class Estimate {
 
     @OneToMany(mappedBy = "estimate", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("itemOrder ASC")
-    @Builder.Default // ✅ CRÍTICO: Esto fuerza la inicialización
+    @Builder.Default // CRÍTICO: Esto fuerza la inicialización
     private List<LineItem> lineItems = new ArrayList<>();
 
     @Column(precision = 19, scale = 2)
-    @Builder.Default // ✅ SOLUCIÓN
+    @Builder.Default // SOLUCIÓN
     private BigDecimal subtotal = BigDecimal.ZERO;
 
     @Column(precision = 19, scale = 2)
-    @Builder.Default // ✅ SOLUCIÓN
+    @Builder.Default // SOLUCIÓN
     private BigDecimal taxAmount = BigDecimal.ZERO;
 
     @Column(precision = 19, scale = 2)
-    @Builder.Default // ✅ SOLUCIÓN
+    @Builder.Default // SOLUCIÓN
     private BigDecimal discountAmount = BigDecimal.ZERO;
 
     @Column(precision = 19, scale = 2)
-    @Builder.Default // ✅ SOLUCIÓN
+    @Builder.Default // SOLUCIÓN
     private BigDecimal total = BigDecimal.ZERO;
 
     @Column(precision = 19, scale = 2)
@@ -93,7 +93,7 @@ public class Estimate {
         if (trackingToken == null) {
             trackingToken = UUID.randomUUID().toString();
         }
-        if (lineItems == null) { // ✅ Validación de seguridad extra
+        if (lineItems == null) { // Validación de seguridad extra
             lineItems = new ArrayList<>();
         }
     }
@@ -104,7 +104,7 @@ public class Estimate {
     }
 
     public void calculateTotals() {
-        // ✅ Validación adicional
+        // Validación adicional
         if (lineItems == null) {
             lineItems = new ArrayList<>();
         }
@@ -127,7 +127,7 @@ public class Estimate {
     }
 
     public void addLineItem(LineItem item) {
-        // ✅ Validación de seguridad
+        // Validación de seguridad
         if (lineItems == null) {
             lineItems = new ArrayList<>();
         }
@@ -136,7 +136,7 @@ public class Estimate {
     }
 
     public void removeLineItem(LineItem item) {
-        // ✅ Validación de seguridad
+        // Validación de seguridad
         if (lineItems != null) {
             lineItems.remove(item);
             item.setEstimate(null);

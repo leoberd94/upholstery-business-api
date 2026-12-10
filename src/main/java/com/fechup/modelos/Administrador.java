@@ -48,7 +48,7 @@ public class Administrador implements UserDetails {
         return email;
     }
 
-    // ⚠️ AGREGA ESTO EXPLÍCITAMENTE:
+    // AGREGA ESTO EXPLÍCITAMENTE:
     @Override
     public String getPassword() {
         return password;

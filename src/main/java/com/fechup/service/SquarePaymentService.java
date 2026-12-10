@@ -90,7 +90,7 @@ public class SquarePaymentService {
             String paymentTransactionId = squarePayment.getId()
                     .orElseThrow(() -> new RuntimeException("No se recibió ID de transacción"));
 
-            log.info("✅ Pago en Square exitoso: {}", paymentTransactionId);
+            log.info("Pago en Square exitoso: {}", paymentTransactionId);
 
             // Extraer info de la tarjeta
             String cardBrandStr = null;
@@ -130,28 +130,28 @@ public class SquarePaymentService {
                             "El pago no se pudo guardar en la base de datos local"));
 
         } catch (SquareApiException e) {
-            log.error("❌ Error de Square API: {}", e.getMessage());
+            log.error("Error de Square API: {}", e.getMessage());
             throw new RuntimeException("Error en Square: " + e.getMessage());
         } catch (Exception e) {
-            log.error("❌ Error al procesar el pago: {}", e.getMessage());
+            log.error("Error al procesar el pago: {}", e.getMessage());
             throw new RuntimeException("Error inesperado en el pago: " + e.getMessage());
         }
     }
 
     /**
-     * ✅ VERSIÓN CORREGIDA - Crear checkout link para SDK v46
+     * VERSIÓN CORREGIDA - Crear checkout link para SDK v46
      */
     public String createCheckoutLink(SquareCheckoutRequest request) {
         Invoice invoice = invoiceRepository.findById(request.getInvoiceId())
                 .orElseThrow(() -> new RuntimeException("Factura no encontrada"));
 
         try {
-            log.info("🔍 ═══════════════════════════════════════");
-            log.info("🔍 CREANDO CHECKOUT LINK (SDK v46)");
-            log.info("🔍 Invoice ID: {}", request.getInvoiceId());
-            log.info("🔍 Invoice Number: {}", invoice.getInvoiceNumber());
-            log.info("🔍 Amount: ${}", request.getAmount());
-            log.info("🔍 ═══════════════════════════════════════");
+            log.info("═══════════════════════════════════════");
+            log.info("CREANDO CHECKOUT LINK (SDK v46)");
+            log.info("Invoice ID: {}", request.getInvoiceId());
+            log.info("Invoice Number: {}", invoice.getInvoiceNumber());
+            log.info("Amount: ${}", request.getAmount());
+            log.info("═══════════════════════════════════════");
 
             // 1️⃣ Preparar el monto
             long amountMoneyValue = request.getAmount()
@@ -191,7 +191,7 @@ public class SquarePaymentService {
                     .build();
 
             // 6️⃣ CREAR PAYMENT LINK DIRECTAMENTE
-            log.info("🔗 Creando payment link...");
+            log.info("Creando payment link...");
 
             CreatePaymentLinkRequest paymentLinkRequest = CreatePaymentLinkRequest.builder()
                     .idempotencyKey(UUID.randomUUID().toString())
@@ -204,7 +204,7 @@ public class SquarePaymentService {
                     .create(paymentLinkRequest);
 
             if (response.getErrors().isPresent()) {
-                log.error("❌ Error creando payment link: {}", response.getErrors().get());
+                log.error("Error creando payment link: {}", response.getErrors().get());
                 List<Error> errors = response.getErrors().get();
                 String errorDetail = errors.isEmpty() ? "Error desconocido"
                         : String.valueOf(errors.get(0).getDetail());
@@ -221,30 +221,30 @@ public class SquarePaymentService {
                     .orElse(null);
 
             if (orderId != null) {
-                log.info("💾 Guardando Order ID en la invoice: {}", orderId);
+                log.info("Guardando Order ID en la invoice: {}", orderId);
                 invoice.setPendingOrderId(orderId);
                 invoiceRepository.save(invoice);
-                log.info("✅ Order ID guardado: {}", orderId);
+                log.info("Order ID guardado: {}", orderId);
             }
 
-            log.info("✅ ═══════════════════════════════════════");
-            log.info("✅ CHECKOUT LINK CREADO EXITOSAMENTE");
-            log.info("✅ URL: {}", url);
-            log.info("✅ Order ID: {}", orderId);
-            log.info("✅ Invoice: #{}", invoice.getInvoiceNumber());
-            log.info("✅ Amount: ${}", request.getAmount());
-            log.info("✅ ═══════════════════════════════════════");
+            log.info("═══════════════════════════════════════");
+            log.info("CHECKOUT LINK CREADO EXITOSAMENTE");
+            log.info("URL: {}", url);
+            log.info("Order ID: {}", orderId);
+            log.info("Invoice: #{}", invoice.getInvoiceNumber());
+            log.info("Amount: ${}", request.getAmount());
+            log.info("═══════════════════════════════════════");
 
             return url;
 
         } catch (SquareApiException e) {
-            log.error("❌ Error de Square API: {}", e.getMessage());
+            log.error("Error de Square API: {}", e.getMessage());
             if (e.errors() != null) {
                 e.errors().forEach(error -> log.error("   - Detalle: {}", error.getDetail()));
             }
             throw new RuntimeException("Error en Square: " + e.getMessage());
         } catch (Exception e) {
-            log.error("❌ Error inesperado: {}", e.getMessage(), e);
+            log.error("Error inesperado: {}", e.getMessage(), e);
             throw new RuntimeException("No se pudo generar el enlace de pago: " + e.getMessage());
         }
     }
@@ -301,14 +301,14 @@ public class SquarePaymentService {
                     .map(PaymentRefund::getId)
                     .orElseThrow(() -> new RuntimeException("No se recibió ID del reembolso"));
 
-            log.info("✅ Reembolso en Square exitoso: {} para el pago: {}", refundIdResult, paymentId);
+            log.info("Reembolso en Square exitoso: {} para el pago: {}", refundIdResult, paymentId);
             payment.markAsRefunded(refundIdResult);
             paymentRepository.save(payment);
 
             return convertToResponse(payment);
 
         } catch (Exception e) {
-            log.error("❌ Error en el reembolso: {}", e.getMessage());
+            log.error("Error en el reembolso: {}", e.getMessage());
             throw new RuntimeException("No se pudo procesar el reembolso: " + e.getMessage());
         }
     }
@@ -326,7 +326,7 @@ public class SquarePaymentService {
                     .flatMap(com.squareup.square.types.Payment::getStatus)
                     .orElse("DESCONOCIDO");
         } catch (Exception e) {
-            log.error("❌ Error al obtener estado del pago Square: {}", e.getMessage());
+            log.error("Error al obtener estado del pago Square: {}", e.getMessage());
         }
         return "DESCONOCIDO";
     }
@@ -337,7 +337,7 @@ public class SquarePaymentService {
     public Map<String, Object> testConnection() {
         Map<String, Object> result = new HashMap<>();
         try {
-            log.info("🔍 Probando conexión con Square...");
+            log.info("Probando conexión con Square...");
             ListLocationsResponse response = squareClient.locations().list();
 
             if (response.getErrors().isPresent()) {

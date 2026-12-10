@@ -17,7 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 /**
- * ✅ SERVICIO DE NOTIFICACIONES DE PAGO
+ * SERVICIO DE NOTIFICACIONES DE PAGO
  * Se integra perfectamente con tu EmailService existente
  */
 @Slf4j
@@ -37,53 +37,53 @@ public class PaymentNotificacionService {
     private String frontendUrl;
 
     /**
-     * ✅ Email al cliente confirmando su pago
+     * Email al cliente confirmando su pago
      */
     public void sendPaymentConfirmationToClient(Payment payment, Invoice invoice) {
         try {
-            log.info("📧 Enviando confirmación de pago al cliente: {}", invoice.getCustomer().getEmailCustomer());
+            log.info("Enviando confirmación de pago al cliente: {}", invoice.getCustomer().getEmailCustomer());
 
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
             helper.setFrom(fromEmail);
             helper.setTo(invoice.getCustomer().getEmailCustomer());
-            helper.setSubject("✅ Pago Recibido - Factura #" + invoice.getInvoiceNumber());
+            helper.setSubject("Pago Recibido - Factura #" + invoice.getInvoiceNumber());
             helper.setText(buildClientEmail(payment, invoice), true);
 
             mailSender.send(message);
-            log.info("✅ Email enviado exitosamente");
+            log.info("Email enviado exitosamente");
 
         } catch (Exception e) {
-            log.error("❌ Error enviando email: {}", e.getMessage(), e);
+            log.error("Error enviando email: {}", e.getMessage(), e);
         }
     }
 
     /**
-     * ✅ Email al admin notificando el pago
+     * Email al admin notificando el pago
      */
     public void sendPaymentNotificationToAdmin(Payment payment, Invoice invoice) {
         try {
-            log.info("📧 Enviando notificación al admin");
+            log.info("Enviando notificación al admin");
 
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
             helper.setFrom(fromEmail);
             helper.setTo(adminEmail);
-            helper.setSubject("💰 Nuevo Pago - " + invoice.getInvoiceNumber());
+            helper.setSubject("Nuevo Pago - " + invoice.getInvoiceNumber());
             helper.setText(buildAdminEmail(payment, invoice), true);
 
             mailSender.send(message);
-            log.info("✅ Notificación admin enviada");
+            log.info("Notificación admin enviada");
 
         } catch (Exception e) {
-            log.error("❌ Error: {}", e.getMessage(), e);
+            log.error("Error: {}", e.getMessage(), e);
         }
     }
 
     /**
-     * ✅ HTML para email del cliente
+     * HTML para email del cliente
      */
     private String buildClientEmail(Payment payment, Invoice invoice) {
         BigDecimal percentage = calculatePercentage(payment.getAmount(), invoice.getTotal());
@@ -91,7 +91,7 @@ public class PaymentNotificacionService {
 
         String color = isPaid ? "#10b981" : "#f59e0b";
         String status = isPaid ? "PAGADO COMPLETO" : "PAGO PARCIAL";
-        String icon = isPaid ? "🎉" : "💰";
+        String icon = isPaid ? "" : "";
 
         return String.format("""
 <!DOCTYPE html>
@@ -131,13 +131,13 @@ body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f3f4f6}
 <div class="amounts">
 <div class="amount-row"><span class="label">Total factura:</span><span class="value">%s</span></div>
 <div style="border-top:1px solid #e5e7eb;margin:12px 0"></div>
-<div class="amount-row"><span class="label">💰 Pagado (%s%%):</span><span class="paid">%s</span></div>
+<div class="amount-row"><span class="label">Pagado (%s%%):</span><span class="paid">%s</span></div>
 <div style="border-top:2px solid %s;margin:12px 0"></div>
 <div class="amount-row"><span class="label">%s Pendiente:</span><span class="remaining">%s</span></div>
 </div>
 %s
 <div style="text-align:center;margin:30px 0">
-<a href="%s/view/invoice/%s" class="button">📄 Ver Factura</a>
+<a href="%s/view/invoice/%s" class="button">Ver Factura</a>
 </div>
 </div>
 <div class="footer">
@@ -163,7 +163,7 @@ body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f3f4f6}
                 percentage.setScale(1, RoundingMode.HALF_UP),
                 formatMoney(payment.getAmount()),
                 isPaid ? "#10b981" : "#f59e0b",
-                isPaid ? "✅" : "⚠️",
+                isPaid ? "" : "",
                 formatMoney(invoice.getRemainingAmount()),
                 getInfoBox(isPaid, invoice.getRemainingAmount()),
                 frontendUrl, invoice.getTrackingToken()
@@ -171,7 +171,7 @@ body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f3f4f6}
     }
 
     /**
-     * ✅ HTML para email del admin
+     * HTML para email del admin
      */
     private String buildAdminEmail(Payment payment, Invoice invoice) {
         BigDecimal pct = calculatePercentage(payment.getAmount(), invoice.getTotal());
@@ -187,7 +187,7 @@ body{font-family:Arial,sans-serif;margin:0;padding:0}
 .label{font-weight:bold;color:#3b82f6}
 </style></head><body>
 <div class="container">
-<div class="header"><h1>💰 Nuevo Pago Recibido</h1></div>
+<div class="header"><h1>Nuevo Pago Recibido</h1></div>
 <div class="content">
 <h2>Detalles</h2>
 <div class="row"><span class="label">Cliente:</span> %s</div>
@@ -232,7 +232,7 @@ body{font-family:Arial,sans-serif;margin:0;padding:0}
 
     private String getInfoBox(boolean isPaid, BigDecimal remaining) {
         if (isPaid) {
-            return "<div class=\"info\"><h3>🎉 ¡Factura Pagada!</h3><p>Pagado en su totalidad. Gracias.</p></div>";
+            return "<div class=\"info\"><h3>¡Factura Pagada!</h3><p>Pagado en su totalidad. Gracias.</p></div>";
         }
         return String.format(
                 "<div class=\"info\"><h3>ℹ️ Saldo Pendiente</h3><p>Queda <strong>%s</strong> por pagar.</p></div>",

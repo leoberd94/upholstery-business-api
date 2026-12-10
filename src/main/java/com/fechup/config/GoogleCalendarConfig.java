@@ -41,8 +41,8 @@ public class GoogleCalendarConfig {
     @Bean
     public Calendar googleCalendar() {
         try {
-            log.info("🔄 Inicializando Google Calendar con Domain-Wide Delegation...");
-            log.info("📧 Usuario delegado: {}", calendarUser);
+            log.info("Inicializando Google Calendar con Domain-Wide Delegation...");
+            log.info("Usuario delegado: {}", calendarUser);
 
             final NetHttpTransport HTTP_TRANSPORT = GoogleNetHttpTransport.newTrustedTransport();
 
@@ -54,7 +54,7 @@ public class GoogleCalendarConfig {
                         .createDelegated(calendarUser);
             }
 
-            log.info("✅ Credenciales con delegación configuradas");
+            log.info("Credenciales con delegación configuradas");
 
             Calendar calendar = new Calendar.Builder(
                     HTTP_TRANSPORT,
@@ -63,22 +63,22 @@ public class GoogleCalendarConfig {
                     .setApplicationName(APPLICATION_NAME)
                     .build();
 
-            log.info("✅ Google Calendar Service inicializado correctamente");
-            log.info("📅 Calendar ID configurado: {}", calendarId);
+            log.info("Google Calendar Service inicializado correctamente");
+            log.info("Calendar ID configurado: {}", calendarId);
 
             return calendar;
 
         } catch (GeneralSecurityException e) {
-            log.error("❌ Error de seguridad al inicializar Google Calendar: {}", e.getMessage());
-            log.warn("⚠️ La aplicación continuará SIN Google Calendar");
+            log.error("Error de seguridad al inicializar Google Calendar: {}", e.getMessage());
+            log.warn("La aplicación continuará SIN Google Calendar");
             return null;
         } catch (IOException e) {
-            log.error("❌ Error de I/O al inicializar Google Calendar: {}", e.getMessage());
-            log.error("💡 Verifica que el archivo credentials.json esté en src/main/resources/");
-            log.warn("⚠️ La aplicación continuará SIN Google Calendar");
+            log.error("Error de I/O al inicializar Google Calendar: {}", e.getMessage());
+            log.error("Verifica que el archivo credentials.json esté en src/main/resources/");
+            log.warn("La aplicación continuará SIN Google Calendar");
             return null;
         } catch (Exception e) {
-            log.error("❌ Error inesperado: {}", e.getMessage(), e);
+            log.error("Error inesperado: {}", e.getMessage(), e);
             return null;
         }
     }

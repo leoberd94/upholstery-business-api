@@ -24,7 +24,7 @@ public class GalleryServiceCar {
     private AmazonS3Service s3Service;
 
     @Autowired
-    private ImageProcessingService imageProcessingService; // ✅ Ahora sí existe
+    private ImageProcessingService imageProcessingService; // Ahora sí existe
 
     @Value("${aws.s3.bucket-name}")
     private String s3BucketName;
@@ -103,12 +103,12 @@ public class GalleryServiceCar {
             throw new IllegalArgumentException("File too large (max 10MB)");
         }
 
-        System.out.println("\n🚀 Iniciando subida de imagen CAR");
-        System.out.println("📸 Archivo: " + file.getOriginalFilename());
-        System.out.println("📦 Tipo: " + contentType);
-        System.out.println("💾 Tamaño: " + (file.getSize() / 1024) + " KB");
+        System.out.println("\nIniciando subida de imagen CAR");
+        System.out.println("Archivo: " + file.getOriginalFilename());
+        System.out.println("Tipo: " + contentType);
+        System.out.println("Tamaño: " + (file.getSize() / 1024) + " KB");
 
-        // ✅ PROCESAR: Usa ImageProcessingService
+        // PROCESAR: Usa ImageProcessingService
         Map<String, Object> processedData = imageProcessingService.processAndUploadImageWithMetadata(
                 file,
                 "gallery/car");
@@ -170,7 +170,7 @@ public class GalleryServiceCar {
         // Guardar
         GalleryImageCar saved = galleryRepositoryCar.save(image);
 
-        System.out.println("✅ Imagen guardada en BD con ID: " + saved.getId());
+        System.out.println("Imagen guardada en BD con ID: " + saved.getId());
         System.out.println("==========================================\n");
 
         return withFullUrls(saved);
@@ -273,7 +273,7 @@ public class GalleryServiceCar {
                 image.setUpdatedAt(LocalDateTime.now());
                 galleryRepositoryCar.save(image);
             } catch (RuntimeException e) {
-                System.err.println("⚠️ Error reordering image " + id + ": " + e.getMessage());
+                System.err.println("Error reordering image " + id + ": " + e.getMessage());
             }
         }
     }
@@ -286,7 +286,7 @@ public class GalleryServiceCar {
         GalleryImageCar image = galleryRepositoryCar.findById(id)
                 .orElseThrow(() -> new RuntimeException("Image not found with id: " + id));
 
-        System.out.println("\n🗑️ Eliminando imagen ID: " + id);
+        System.out.println("\nEliminando imagen ID: " + id);
 
         try {
             String smallKey = image.getUrlSmall();
@@ -298,14 +298,14 @@ public class GalleryServiceCar {
 
                 // Eliminar las 3 versiones
                 s3Service.deleteProcessedImage(uuid, "gallery/car");
-                System.out.println("✅ 3 versiones eliminadas de S3");
+                System.out.println("3 versiones eliminadas de S3");
             }
         } catch (Exception e) {
-            System.err.println("⚠️ Error eliminando de S3: " + e.getMessage());
+            System.err.println("Error eliminando de S3: " + e.getMessage());
         }
 
         galleryRepositoryCar.delete(image);
-        System.out.println("✅ Imagen eliminada de BD\n");
+        System.out.println("Imagen eliminada de BD\n");
     }
 
     public void deleteMultipleImages(List<Long> ids) {
@@ -313,7 +313,7 @@ public class GalleryServiceCar {
             try {
                 deleteImage(id);
             } catch (Exception e) {
-                System.err.println("⚠️ Error borrando imagen " + id + ": " + e.getMessage());
+                System.err.println("Error borrando imagen " + id + ": " + e.getMessage());
             }
         }
     }

@@ -81,7 +81,7 @@ public class ImageProcessingService {
             urls.put(size, key);
         }
 
-        System.out.println("✅ WebP subido directamente (ya optimizado): " + baseFileName);
+        System.out.println("WebP subido directamente (ya optimizado): " + baseFileName);
         System.out.println("   Tamaño: " + (originalBytes.length / 1024) + " KB x3 versiones");
 
         return urls;
@@ -113,7 +113,7 @@ public class ImageProcessingService {
         dimensions.put("height", 0);
         result.put("dimensions", dimensions);
 
-        System.out.println("✅ WebP subido directamente (ya optimizado): " + baseFileName);
+        System.out.println("WebP subido directamente (ya optimizado): " + baseFileName);
         System.out.println("   Tamaño: " + (originalBytes.length / 1024) + " KB x3 versiones");
 
         return result;
@@ -152,7 +152,7 @@ public class ImageProcessingService {
         s3Service.uploadFileBytes(largeWebP, largeKey, "image/webp");
         urls.put("large", largeKey);
 
-        System.out.println("✅ Imagen convertida a WebP: " + baseFileName);
+        System.out.println("Imagen convertida a WebP: " + baseFileName);
         System.out.println("   Small:  " + (smallWebP.length / 1024) + " KB");
         System.out.println("   Medium: " + (mediumWebP.length / 1024) + " KB");
         System.out.println("   Large:  " + (largeWebP.length / 1024) + " KB");
@@ -205,7 +205,7 @@ public class ImageProcessingService {
         dimensions.put("height", originalHeight);
         result.put("dimensions", dimensions);
 
-        System.out.println("✅ Imagen convertida a WebP: " + baseFileName);
+        System.out.println("Imagen convertida a WebP: " + baseFileName);
         System.out.println("   Original: " + originalWidth + "x" + originalHeight + "px");
         System.out.println("   Small:  " + (smallWebP.length / 1024) + " KB");
         System.out.println("   Medium: " + (mediumWebP.length / 1024) + " KB");

@@ -41,7 +41,7 @@ public class CitaServices {
             customer.setZipCode(request.getCodigoPostal());
             customer.setActive(true);
 
-            System.out.println("✅ Actualizando customer existente: " + customer.getEmailCustomer());
+            System.out.println("Actualizando customer existente: " + customer.getEmailCustomer());
         } else {
             // Si no existe, crear uno nuevo
             customer = Customer.builder()
@@ -57,7 +57,7 @@ public class CitaServices {
                     .active(true)
                     .build();
 
-            System.out.println("✅ Creando nuevo customer: " + customer.getEmailCustomer());
+            System.out.println("Creando nuevo customer: " + customer.getEmailCustomer());
         }
 
         // Guardar y retornar
@@ -92,9 +92,9 @@ public class CitaServices {
         // ⭐ 4. Crear o actualizar Customer automáticamente
         try {
             Customer customer = crearOActualizarCustomer(request);
-            System.out.println("✅ Customer procesado: " + customer.getId());
+            System.out.println("Customer procesado: " + customer.getId());
         } catch (Exception e) {
-            System.err.println("⚠️ Error al crear/actualizar customer: " + e.getMessage());
+            System.err.println("Error al crear/actualizar customer: " + e.getMessage());
             // No lanzar excepción - permitir que la cita se cree aunque falle el customer
         }
 
@@ -256,9 +256,9 @@ public class CitaServices {
         // ⭐ 5. Actualizar Customer si cambió el email o los datos
         try {
             Customer customer = crearOActualizarCustomer(request);
-            System.out.println("✅ Customer actualizado desde cita: " + customer.getId());
+            System.out.println("Customer actualizado desde cita: " + customer.getId());
         } catch (Exception e) {
-            System.err.println("⚠️ Error al actualizar customer: " + e.getMessage());
+            System.err.println("Error al actualizar customer: " + e.getMessage());
         }
 
         // 6. Actualizar los campos

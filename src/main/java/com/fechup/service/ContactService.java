@@ -27,7 +27,7 @@ public class ContactService {
         try {
             emailService.notificarNuevoContacto(savedContact);
         } catch (Exception e) {
-            log.error("⚠️ Error enviando notificación de contacto: {}", e.getMessage());
+            log.error("Error enviando notificación de contacto: {}", e.getMessage());
         }
 
         return savedContact;

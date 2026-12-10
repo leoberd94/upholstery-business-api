@@ -26,7 +26,7 @@ public interface GalleryImageRepositoriBote extends JpaRepository<GalleryImageBo
     // Buscar activas ordenadas
     List<GalleryImageBote> findByIsActiveTrueOrderByDisplayOrderAscCreatedAtDesc();
 
-    // ✅ CORREGIDO: GalleryImageBoat → GalleryImageBote
+    // CORREGIDO: GalleryImageBoat → GalleryImageBote
     @Query("SELECT DISTINCT g.category FROM GalleryImageBote g ORDER BY g.category")
     List<String> findDistinctCategories();
 

@@ -57,7 +57,7 @@ public class LineItem {
     private Invoice invoice;
 
     /**
-     * ✅ CORREGIDO - Calcula los totales antes de guardar o actualizar
+     * CORREGIDO - Calcula los totales antes de guardar o actualizar
      */
     @PrePersist
     @PreUpdate
@@ -68,12 +68,12 @@ public class LineItem {
         if (discount == null) discount = BigDecimal.ZERO;
         if (taxRate == null) taxRate = BigDecimal.ZERO;
 
-        // ✅ Paso 1: Calcular el monto base (precio * cantidad)
+        // Paso 1: Calcular el monto base (precio * cantidad)
         BigDecimal baseAmount = BigDecimal.valueOf(quantity)
                 .multiply(unitPrice)
                 .setScale(2, RoundingMode.HALF_UP);
 
-        // ✅ Paso 2: Aplicar descuento si existe (discount es un PORCENTAJE)
+        // Paso 2: Aplicar descuento si existe (discount es un PORCENTAJE)
         BigDecimal discountAmount = BigDecimal.ZERO;
         if (discount.compareTo(BigDecimal.ZERO) > 0) {
             discountAmount = baseAmount
@@ -81,7 +81,7 @@ public class LineItem {
                     .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
         }
 
-        // ✅ Paso 3: Subtotal = Base - Descuento
+        // Paso 3: Subtotal = Base - Descuento
         subtotal = baseAmount.subtract(discountAmount)
                 .setScale(2, RoundingMode.HALF_UP);
 
@@ -90,7 +90,7 @@ public class LineItem {
             subtotal = BigDecimal.ZERO;
         }
 
-        // ✅ Paso 4: Calcular impuesto sobre el subtotal (taxRate es un PORCENTAJE)
+        // Paso 4: Calcular impuesto sobre el subtotal (taxRate es un PORCENTAJE)
         BigDecimal taxAmount = BigDecimal.ZERO;
         if (taxRate.compareTo(BigDecimal.ZERO) > 0) {
             taxAmount = subtotal
@@ -98,13 +98,13 @@ public class LineItem {
                     .divide(new BigDecimal("100"), 2, RoundingMode.HALF_UP);
         }
 
-        // ✅ Paso 5: Total = Subtotal + Impuesto
+        // Paso 5: Total = Subtotal + Impuesto
         total = subtotal.add(taxAmount)
                 .setScale(2, RoundingMode.HALF_UP);
     }
 
     /**
-     * ✅ Método helper para obtener el subtotal calculado
+     * Método helper para obtener el subtotal calculado
      */
     public BigDecimal getSubtotal() {
         // Si aún no se ha calculado, calcularlo
@@ -115,7 +115,7 @@ public class LineItem {
     }
 
     /**
-     * ✅ Método helper para obtener el total calculado
+     * Método helper para obtener el total calculado
      */
     public BigDecimal getTotal() {
         // Si aún no se ha calculado, calcularlo
@@ -126,7 +126,7 @@ public class LineItem {
     }
 
     /**
-     * ✅ Método helper para obtener el monto del descuento aplicado
+     * Método helper para obtener el monto del descuento aplicado
      */
     public BigDecimal getDiscountAmount() {
         if (quantity == null || unitPrice == null || discount == null) {
@@ -142,7 +142,7 @@ public class LineItem {
     }
 
     /**
-     * ✅ Método helper para obtener el monto del impuesto aplicado
+     * Método helper para obtener el monto del impuesto aplicado
      */
     public BigDecimal getTaxAmount() {
         BigDecimal currentSubtotal = getSubtotal();

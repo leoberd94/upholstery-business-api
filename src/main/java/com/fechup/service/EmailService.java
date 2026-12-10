@@ -66,7 +66,7 @@ public class EmailService {
 
     public void notificarNuevaCotizacion(FormularioCotizacion quote) {
         try {
-            String subject = "🆕 Nueva Cotización - " + quote.getServiceType();
+            String subject = "Nueva Cotización - " + quote.getServiceType();
             String content = String.format("""
                     <!DOCTYPE html>
                     <html>
@@ -87,20 +87,20 @@ public class EmailService {
                     <body>
                         <div class="container">
                             <div class="header">
-                                <h1>🆕 Nueva Cotización Recibida</h1>
+                                <h1>Nueva Cotización Recibida</h1>
                             </div>
                             <div class="content">
                                 <div class="info-row">
-                                    <span class="label">👤 Cliente:</span> %s
+                                    <span class="label">Cliente:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📧 Email:</span> %s
+                                    <span class="label">Email:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📱 Teléfono:</span> %s
+                                    <span class="label">Teléfono:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">🔧 Servicio:</span> %s
+                                    <span class="label">Servicio:</span> %s
                                 </div>
                                 %s
                             </div>
@@ -116,21 +116,21 @@ public class EmailService {
                     quote.getPhone(),
                     quote.getServiceType(),
                     (quote.getDescription() != null && !quote.getDescription().isEmpty())
-                            ? String.format("<div class=\"info-row\"><span class=\"label\">📝 Mensaje:</span> %s</div>",
+                            ? String.format("<div class=\"info-row\"><span class=\"label\">Mensaje:</span> %s</div>",
                                     quote.getDescription())
                             : "");
 
             enviarEmail(notificationEmail, subject, content);
-            log.info("✅ Notificación de cotización enviada");
+            log.info("Notificación de cotización enviada");
 
         } catch (Exception e) {
-            log.error("❌ Error al enviar notificación de cotización: {}", e.getMessage());
+            log.error("Error al enviar notificación de cotización: {}", e.getMessage());
         }
     }
 
     public void notificarNuevoContacto(contacts contact) {
         try {
-            String subject = "📬 Nuevo Mensaje de Contacto";
+            String subject = "Nuevo Mensaje de Contacto";
             String content = String.format("""
                     <!DOCTYPE html>
                     <html>
@@ -153,20 +153,20 @@ public class EmailService {
                     <body>
                         <div class="container">
                             <div class="header">
-                                <h1>📬 Nuevo Mensaje de Contacto</h1>
+                                <h1>Nuevo Mensaje de Contacto</h1>
                             </div>
                             <div class="content">
                                 <div class="info-row">
-                                    <span class="label">👤 Nombre:</span> %s
+                                    <span class="label">Nombre:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📧 Email:</span> %s
+                                    <span class="label">Email:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📱 Teléfono:</span> %s
+                                    <span class="label">Teléfono:</span> %s
                                 </div>
                                 <div class="mensaje">
-                                    <strong>💬 Mensaje:</strong><br><br>%s
+                                    <strong>Mensaje:</strong><br><br>%s
                                 </div>
                             </div>
                             <div class="footer">
@@ -182,10 +182,10 @@ public class EmailService {
                     contact.getMensaje());
 
             enviarEmail(notificationEmail, subject, content);
-            log.info("✅ Notificación de contacto enviada");
+            log.info("Notificación de contacto enviada");
 
         } catch (Exception e) {
-            log.error("❌ Error al enviar notificación de contacto: {}", e.getMessage());
+            log.error("Error al enviar notificación de contacto: {}", e.getMessage());
         }
     }
 
@@ -194,7 +194,7 @@ public class EmailService {
             DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("hh:mm a");
 
-            String subject = "🆕 Nueva Cita Agendada - " + cita.getServicioCita();
+            String subject = "Nueva Cita Agendada - " + cita.getServicioCita();
             String content = String.format("""
                     <!DOCTYPE html>
                     <html>
@@ -215,26 +215,26 @@ public class EmailService {
                     <body>
                         <div class="container">
                             <div class="header">
-                                <h1>🆕 Nueva Cita Agendada</h1>
+                                <h1>Nueva Cita Agendada</h1>
                             </div>
                             <div class="content">
                                 <div class="info-row">
-                                    <span class="label">👤 Cliente:</span> %s
+                                    <span class="label">Cliente:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📧 Email:</span> %s
+                                    <span class="label">Email:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📱 Teléfono:</span> %s
+                                    <span class="label">Teléfono:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">🔧 Servicio:</span> %s
+                                    <span class="label">Servicio:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">📅 Fecha:</span> %s
+                                    <span class="label">Fecha:</span> %s
                                 </div>
                                 <div class="info-row">
-                                    <span class="label">🕐 Hora:</span> %s
+                                    <span class="label">Hora:</span> %s
                                 </div>
                                 %s
                                 %s
@@ -254,28 +254,28 @@ public class EmailService {
                     cita.getHora().format(timeFormatter),
                     (cita.getDireccion() != null && !cita.getDireccion().isEmpty())
                             ? String.format(
-                                    "<div class=\"info-row\"><span class=\"label\">📍 Dirección:</span> %s</div>",
+                                    "<div class=\"info-row\"><span class=\"label\">Dirección:</span> %s</div>",
                                     construirDireccion(cita))
                             : "",
                     (cita.getMensaje() != null && !cita.getMensaje().isEmpty())
-                            ? String.format("<div class=\"info-row\"><span class=\"label\">📝 Mensaje:</span> %s</div>",
+                            ? String.format("<div class=\"info-row\"><span class=\"label\">Mensaje:</span> %s</div>",
                                     cita.getMensaje())
                             : "");
 
             enviarEmail(notificationEmail, subject, content);
-            log.info("✅ Notificación de cita enviada");
+            log.info("Notificación de cita enviada");
 
         } catch (Exception e) {
-            log.error("❌ Error al enviar notificación de cita: {}", e.getMessage());
+            log.error("Error al enviar notificación de cita: {}", e.getMessage());
         }
     }
 
     // ==========================================
-    // ✅ NUEVO - FASE 1: NOTIFICACIÓN UMBRAL 50%
+    // NUEVO - FASE 1: NOTIFICACIÓN UMBRAL 50%
     // ==========================================
 
     /**
-     * ✅ NUEVO: Notifica al cliente cuando se alcanza el 50% de pago
+     * NUEVO: Notifica al cliente cuando se alcanza el 50% de pago
      *
      * Se integra perfectamente con tu código existente.
      * Usa el mismo estilo de tus otros emails.
@@ -293,17 +293,17 @@ public class EmailService {
 
             helper.setFrom(fromEmail);
             helper.setTo(invoice.getCustomer().getEmailCustomer());
-            helper.setSubject("Your invoice is ready!"); // ✅ MISMO SUBJECT
+            helper.setSubject("Your invoice is ready!"); // MISMO SUBJECT
 
             String htmlContent = buildModernInvoiceEmailHtml(invoice, payment, percentage);
             helper.setText(htmlContent, true);
 
             mailSender.send(message);
 
-            log.info("✅ Email de factura enviado a: {}",
+            log.info("Email de factura enviado a: {}",
                     invoice.getCustomer().getEmailCustomer());
         } catch (MessagingException e) {
-            log.error("❌ Error enviando email de factura: {}", e.getMessage());
+            log.error("Error enviando email de factura: {}", e.getMessage());
             throw new RuntimeException("Error enviando email: " + e.getMessage());
         }
     }
@@ -532,7 +532,7 @@ public class EmailService {
     }
 
     /**
-     * ✅ Calcula el porcentaje de pago
+     * Calcula el porcentaje de pago
      */
     private BigDecimal calculatePaymentPercentage(BigDecimal paidAmount, BigDecimal totalAmount) {
         if (totalAmount.compareTo(BigDecimal.ZERO) == 0) {
@@ -546,7 +546,7 @@ public class EmailService {
     }
 
     /**
-     * ✅ Formatea un monto en formato de moneda USD
+     * Formatea un monto en formato de moneda USD
      */
     private String formatCurrency(BigDecimal amount) {
         NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
@@ -554,7 +554,7 @@ public class EmailService {
     }
 
     /**
-     * ✅ Obtiene el display name del método de pago
+     * Obtiene el display name del método de pago
      */
     private String getPaymentMethodDisplay(Payment payment) {
         if (payment.getCardBrand() != null && payment.getLast4() != null) {
@@ -573,7 +573,7 @@ public class EmailService {
 
         String trackingToken = estimate.getTrackingToken();
 
-        // ✅ BUSCAR O CREAR
+        // BUSCAR O CREAR
         EmailTracking tracking = emailTrackingRepository
                 .findByTrackingToken(trackingToken)
                 .orElseGet(() -> EmailTracking.builder()
@@ -582,7 +582,7 @@ public class EmailService {
                         .documentId(estimateId)
                         .build());
 
-        // ✅ ACTUALIZAR
+        // ACTUALIZAR
         tracking.setRecipientEmail(request.getRecipientEmail() != null ? request.getRecipientEmail()
                 : estimate.getCustomer().getEmailCustomer());
         tracking.setSubject(request.getSubject() != null ? request.getSubject() : "Your estimate is ready!"); // ⬅️
@@ -592,7 +592,7 @@ public class EmailService {
 
         tracking = emailTrackingRepository.save(tracking);
 
-        // ✅ USAR EL TEMPLATE MODERNO EN LUGAR DEL VIEJO
+        // USAR EL TEMPLATE MODERNO EN LUGAR DEL VIEJO
         String emailBody = buildModernEstimateEmailHtml(estimate); // ⬅️ AQUÍ ESTÁ EL CAMBIO
 
         try {
@@ -605,12 +605,12 @@ public class EmailService {
             estimate.setStatus(EstimateStatus.SENT);
             estimateRepository.save(estimate);
 
-            log.info("✅ Estimate email sent: {}", estimate.getEstimateNumber());
+            log.info("Estimate email sent: {}", estimate.getEstimateNumber());
 
         } catch (Exception e) {
             tracking.setStatus(EmailStatus.FAILED);
             tracking.setErrorMessage(e.getMessage());
-            log.error("❌ Failed to send estimate email: {}", e.getMessage());
+            log.error("Failed to send estimate email: {}", e.getMessage());
         }
 
         tracking = emailTrackingRepository.save(tracking);
@@ -624,7 +624,7 @@ public class EmailService {
 
         String trackingToken = invoice.getTrackingToken();
 
-        // ✅ BUSCAR SI YA EXISTE UN TRACKING, SI NO, CREAR UNO NUEVO
+        // BUSCAR SI YA EXISTE UN TRACKING, SI NO, CREAR UNO NUEVO
         EmailTracking tracking = emailTrackingRepository
                 .findByTrackingToken(trackingToken)
                 .orElseGet(() -> EmailTracking.builder()
@@ -633,7 +633,7 @@ public class EmailService {
                         .documentId(invoiceId)
                         .build());
 
-        // ✅ ACTUALIZAR LA INFORMACIÓN DEL ENVÍO (permite reenvíos)
+        // ACTUALIZAR LA INFORMACIÓN DEL ENVÍO (permite reenvíos)
         tracking.setRecipientEmail(request.getRecipientEmail() != null ? request.getRecipientEmail()
                 : invoice.getCustomer().getEmailCustomer());
         tracking.setSubject(request.getSubject() != null ? request.getSubject() : "Your invoice is ready!"); // ⬅️
@@ -644,7 +644,7 @@ public class EmailService {
 
         tracking = emailTrackingRepository.save(tracking);
 
-        // ✅ USAR EL TEMPLATE MODERNO EN LUGAR DEL VIEJO
+        // USAR EL TEMPLATE MODERNO EN LUGAR DEL VIEJO
         BigDecimal percentage = calculatePaymentPercentage(
                 invoice.getPaidAmount(),
                 invoice.getTotal());
@@ -661,12 +661,12 @@ public class EmailService {
             invoice.setStatus(InvoiceStatus.SENT);
             invoiceRepository.save(invoice);
 
-            log.info("✅ Invoice email sent: {}", invoice.getInvoiceNumber());
+            log.info("Invoice email sent: {}", invoice.getInvoiceNumber());
 
         } catch (Exception e) {
             tracking.setStatus(EmailStatus.FAILED);
             tracking.setErrorMessage(e.getMessage());
-            log.error("❌ Failed to send invoice email: {}", e.getMessage());
+            log.error("Failed to send invoice email: {}", e.getMessage());
         }
 
         tracking = emailTrackingRepository.save(tracking);
@@ -1015,7 +1015,7 @@ public class EmailService {
             tracking.markAsClicked(clickedUrl, userAgent, ipAddress);
             emailTrackingRepository.save(tracking);
 
-            log.info("✅ Email click tracked for token: {}, URL: {}", trackingToken, clickedUrl);
+            log.info("Email click tracked for token: {}, URL: {}", trackingToken, clickedUrl);
         });
     }
 
@@ -1102,7 +1102,7 @@ public class EmailService {
     }
 
     /**
-     * ✅ NUEVO MÉTODO 1: Notifica al cliente después de cada pago
+     * NUEVO MÉTODO 1: Notifica al cliente después de cada pago
      * - Si queda saldo: muestra balance due pendiente
      * - Si está pagado: muestra confirmación de pago completo
      */
@@ -1122,7 +1122,7 @@ public class EmailService {
 
             // ⭐ Subject diferente según el estado
             if (invoice.getRemainingAmount().compareTo(BigDecimal.ZERO) <= 0) {
-                helper.setSubject("✅ Invoice Paid - Thank you!");
+                helper.setSubject("Invoice Paid - Thank you!");
             } else {
                 helper.setSubject("Payment Received - Invoice #" + invoice.getInvoiceNumber());
             }
@@ -1132,16 +1132,16 @@ public class EmailService {
 
             mailSender.send(message);
 
-            log.info("✅ Email de pago recibido enviado a: {}", invoice.getCustomer().getEmailCustomer());
+            log.info("Email de pago recibido enviado a: {}", invoice.getCustomer().getEmailCustomer());
 
         } catch (MessagingException e) {
-            log.error("❌ Error enviando email de pago recibido: {}", e.getMessage());
+            log.error("Error enviando email de pago recibido: {}", e.getMessage());
             throw new RuntimeException("Error enviando email: " + e.getMessage());
         }
     }
 
     /**
-     * ✅ NUEVO MÉTODO 2: Template HTML para email de pago recibido
+     * NUEVO MÉTODO 2: Template HTML para email de pago recibido
      */
     private String buildPaymentReceivedEmailHtml(Invoice invoice, Payment payment, BigDecimal percentage) {
         String viewPayUrl = frontendUrl + "/view/invoice/" + invoice.getTrackingToken();
@@ -1160,7 +1160,7 @@ public class EmailService {
         String statusColor = isPaidInFull ? "#10b981" : "#f59e0b";
         String statusBadge = isPaidInFull
                 ? String.format(
-                        "<div style='background:%s;color:#fff;padding:12px 24px;border-radius:25px;display:inline-block;margin:20px 0;font-weight:700'>✅ PAID IN FULL</div>",
+                        "<div style='background:%s;color:#fff;padding:12px 24px;border-radius:25px;display:inline-block;margin:20px 0;font-weight:700'>PAID IN FULL</div>",
                         statusColor)
                 : String.format(
                         "<div style='background:%s;color:#fff;padding:12px 24px;border-radius:25px;display:inline-block;margin:20px 0;font-weight:700'>⏳ PARTIALLY PAID</div>",
@@ -1448,7 +1448,7 @@ public class EmailService {
     }
 
     /**
-     * ✅ NUEVO MÉTODO 3: Sección de métodos de pago para email de pago recibido
+     * NUEVO MÉTODO 3: Sección de métodos de pago para email de pago recibido
      */
     private String buildPaymentMethodsSectionForPaymentEmail() {
         return """

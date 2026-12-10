@@ -28,7 +28,7 @@ public interface GalleryRepositoryCleaning extends JpaRepository<GalleryImageCle
     // Buscar activas ordenadas solo por displayOrder
     List<GalleryImageCleaning> findByIsActiveTrueOrderByDisplayOrderAsc();
 
-    // ✅ CORREGIDO: GalleryImageCar → GalleryImageCleaning
+    // CORREGIDO: GalleryImageCar → GalleryImageCleaning
     @Query("SELECT DISTINCT g.category FROM GalleryImageCleaning g ORDER BY g.category")
     List<String> findDistinctCategories();
 }
